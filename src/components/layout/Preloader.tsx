@@ -8,7 +8,6 @@ import { LogoIntroSvg } from './LogoIntro';
 
 gsap.registerPlugin(DrawSVGPlugin);
 
-const SESSION_KEY = 'coic-preloaded';
 /** Vitesse de lecture (< 1 = plus lent) et durée de la pause sur le logo final, en secondes réelles. */
 const TIME_SCALE = 0.72;
 const HOLD_SECONDS = 1;
@@ -19,11 +18,12 @@ export interface PreloaderProps {
 
 /**
  * Intro du logo (≈ 4 s + 1 s de pause), puis rideau aux couleurs du drapeau ivoirien.
- * Jouée une fois par session ; réduite à un simple fondu si l'utilisateur préfère moins d'animations.
+  * Jouée à chaque chargement de page ; réduite à un simple fondu si l'utilisateur préfère moins d'animations.
  */
 export function Preloader({ locale }: PreloaderProps) {
   const reduced = useReducedMotion();
-  const [done, setDone] = useState<boolean>(() => sessionStorage.getItem(SESSION_KEY) === '1');
+  // Jouée à chaque chargement / actualisation ; pas lors de la navigation interne (le layout reste monté).
+  const [done, setDone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
 
@@ -33,7 +33,6 @@ export function Preloader({ locale }: PreloaderProps) {
       getLenis()?.stop();
       document.documentElement.style.overflow = 'hidden';
       const finish = () => {
-        sessionStorage.setItem(SESSION_KEY, '1');
         document.documentElement.style.overflow = '';
         getLenis()?.start();
         setDone(true);
