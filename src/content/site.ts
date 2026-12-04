@@ -75,6 +75,8 @@ export const HEADER = {
 
 export const PRELOADER = {
   label: b('Chargement de la campagne', 'Loading the season'),
+  skip: b('Passer l’intro', 'Skip intro'),
+  tagline: 'COMPAGNIE IVOIRIENNE DE COTON',
 };
 
 export const FOOTER = {
