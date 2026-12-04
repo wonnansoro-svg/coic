@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CmsStore, Locale } from './types/cms';
 import { INITIAL_CMS_STORE } from '../server/seedData';
 import { getRoutePath, parseRoute, switchLocalePath } from './lib/routes';
 import { UI_COPY } from './lib/i18n';
 import { applyPageSeo } from './lib/seo';
+import { ScrollTrigger, scrollToTarget } from './lib/motion';
 import { LayoutShell } from './components/LayoutShell';
 import { HomePage } from './components/HomePage';
 import { GroupPage } from './components/GroupPage';
@@ -64,8 +65,33 @@ export default function App() {
     const fullUrl = query ? `${cleanPath}?${query}` : cleanPath;
     window.history.pushState({}, '', fullUrl);
     setPathname(cleanPath);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTarget(0, true);
   }, []);
+
+  // Après chaque changement de page : recalcul des déclencheurs de scroll.
+  const pendingPartner = useRef(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (pendingPartner.current) {
+        pendingPartner.current = false;
+        const el = document.getElementById('partenaire');
+        if (el) scrollToTarget(el);
+      }
+    }, 450);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
+
+  // « Devenir partenaire » : descend au formulaire de l'accueil, depuis n'importe quelle page.
+  const goToPartner = useCallback(() => {
+    const el = document.getElementById('partenaire');
+    if (el) {
+      scrollToTarget(el);
+      return;
+    }
+    pendingPartner.current = true;
+    navigate(getRoutePath('home', locale));
+  }, [locale, navigate]);
 
   const handleSwitchLocale = useCallback(
     (target: Locale) => {
@@ -107,7 +133,11 @@ export default function App() {
             locale={locale}
             metrics={store.metrics}
             news={store.news}
+            tenders={store.tenders}
+            jobs={store.jobs}
             onNavigate={navigate}
+            onPartner={goToPartner}
+            onSubmissionCreated={fetchCms}
           />
         );
       case 'group':
@@ -165,7 +195,11 @@ export default function App() {
             locale={locale}
             metrics={store.metrics}
             news={store.news}
+            tenders={store.tenders}
+            jobs={store.jobs}
             onNavigate={navigate}
+            onPartner={goToPartner}
+            onSubmissionCreated={fetchCms}
           />
         );
     }
@@ -175,9 +209,9 @@ export default function App() {
     <LayoutShell
       locale={locale}
       currentPage={page}
-      season={store.metrics.season}
       onNavigate={navigate}
       onSwitchLocale={handleSwitchLocale}
+      onPartner={goToPartner}
     >
       {renderPage()}
     </LayoutShell>

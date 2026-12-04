@@ -40,13 +40,13 @@ export function RseImpactPage({ locale, metrics }: RseImpactPageProps) {
 
   return (
     <div>
-      <section className="bg-[#F5F7F6] border-b border-[#E2E7E4] py-12 lg:py-16">
+      <section className="bg-[#F7F5F2] border-b border-[#E9E9E9] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+            <p className="text-xs font-semibold tracking-wider text-[#A85200]">
               {isFr ? 'CHIFFRES & IMPACT RSE' : 'FIGURES & ESG IMPACT'}
             </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#1D2D44]">
+            <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#111111]">
               {isFr
                 ? 'Une croissance partagée avec 20 841 producteurs et leurs communautés'
                 : 'Shared prosperity across 20,841 growers and rural communities'}
@@ -54,7 +54,7 @@ export function RseImpactPage({ locale, metrics }: RseImpactPageProps) {
           </div>
           <a
             href={`/api/documents/doc-rapport-rse-2026/download?lang=${locale}`}
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-display font-semibold text-white bg-[#1B4332] hover:bg-[#122E22] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-display font-semibold text-white bg-[#0A5C36] hover:bg-[#063F24] transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
             <span>{isFr ? 'Rapport RSE 2026 (PDF)' : '2026 ESG Report (PDF)'}</span>
@@ -63,15 +63,15 @@ export function RseImpactPage({ locale, metrics }: RseImpactPageProps) {
       </section>
 
       {/* Campaign Performance Table + Visual Bars */}
-      <section className="py-16 bg-white border-b border-[#E2E7E4]">
+      <section className="py-16 bg-white border-b border-[#E9E9E9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-[#1D2D44]">
+          <h2 className="font-display text-2xl font-bold text-[#111111]">
             {isFr ? 'Évolution des campagnes cotonnières' : 'Multi-Year Cotton Campaign Performance'}
           </h2>
-          <div className="mt-8 border border-[#E2E7E4] overflow-x-auto">
+          <div className="mt-8 border border-[#E9E9E9] overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F5F7F6] border-b border-[#E2E7E4] text-xs font-display font-semibold text-[#1D2D44]">
+                <tr className="bg-[#F7F5F2] border-b border-[#E9E9E9] text-xs font-display font-semibold text-[#111111]">
                   <th className="py-3.5 px-5">{isFr ? 'Campagne' : 'Season'}</th>
                   <th className="py-3.5 px-5">{isFr ? 'Producteurs' : 'Farmers'}</th>
                   <th className="py-3.5 px-5">{isFr ? 'Coton-graine (t)' : 'Seed Cotton (MT)'}</th>
@@ -79,24 +79,24 @@ export function RseImpactPage({ locale, metrics }: RseImpactPageProps) {
                   <th className="py-3.5 px-5">{isFr ? 'Taux d’égrenage' : 'Ginning Outturn'}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E7E4] text-sm">
+              <tbody className="divide-y divide-[#E9E9E9] text-sm">
                 {historicalCampaigns.map((row, idx) => {
                   const isCurrent = idx === historicalCampaigns.length - 1;
                   const pct = Math.min(100, Math.round((row.tons / 160000) * 100));
                   return (
-                    <tr key={row.season} className={isCurrent ? 'bg-[#F5F7F6]/70 font-semibold' : ''}>
-                      <td className="py-4 px-5 font-mono tabular-nums text-[#1B4332]">{row.season}</td>
+                    <tr key={row.season} className={isCurrent ? 'bg-[#F7F5F2]/70 font-semibold' : ''}>
+                      <td className="py-4 px-5 font-mono tabular-nums text-[#0A5C36]">{row.season}</td>
                       <td className="py-4 px-5 font-mono tabular-nums">{fmt.format(row.producers)}</td>
                       <td className="py-4 px-5">
                         <div className="flex items-center gap-3">
                           <span className="font-mono tabular-nums w-24">{fmt.format(row.tons)}</span>
-                          <div className="hidden sm:block w-32 h-2 bg-[#E2E7E4]">
-                            <div className="h-2 bg-[#1B4332]" style={{ width: `${pct}%` }} />
+                          <div className="hidden sm:block w-32 h-2 bg-[#E9E9E9]">
+                            <div className="h-2 bg-[#0A5C36]" style={{ width: `${pct}%` }} />
                           </div>
                         </div>
                       </td>
                       <td className="py-4 px-5 font-mono tabular-nums">{fmt.format(row.yieldKg)} kg/ha</td>
-                      <td className="py-4 px-5 font-mono tabular-nums text-[#BC6C25]">{row.outturn}</td>
+                      <td className="py-4 px-5 font-mono tabular-nums text-[#A85200]">{row.outturn}</td>
                     </tr>
                   );
                 })}
@@ -107,35 +107,35 @@ export function RseImpactPage({ locale, metrics }: RseImpactPageProps) {
       </section>
 
       {/* Community Actions & Environmental Commitments */}
-      <section className="py-16 bg-[#F5F7F6]">
+      <section className="py-16 bg-[#F7F5F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-2xl font-bold text-[#1D2D44]">
+            <h2 className="font-display text-2xl font-bold text-[#111111]">
               {isFr ? 'Actions communautaires & impact social' : 'Community Investments & Social Impact'}
             </h2>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {communityActions.map((item) => (
-                <div key={item.label} className="p-6 bg-white border border-[#E2E7E4]">
-                  <p className="font-mono text-3xl font-medium text-[#1B4332] tabular-nums">{item.metric}</p>
-                  <p className="mt-2 font-display text-sm font-bold text-[#1D2D44]">{item.label}</p>
-                  <p className="mt-2 text-sm text-[#1D2D44]/75 leading-relaxed">{item.detail}</p>
+                <div key={item.label} className="p-6 bg-white border border-[#E9E9E9]">
+                  <p className="font-mono text-3xl font-medium text-[#0A5C36] tabular-nums">{item.metric}</p>
+                  <p className="mt-2 font-display text-sm font-bold text-[#111111]">{item.label}</p>
+                  <p className="mt-2 text-sm text-[#111111]/75 leading-relaxed">{item.detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-[#E2E7E4] p-7">
-            <div className="aspect-[4/3] mb-6 border border-[#E2E7E4] overflow-hidden">
+          <div className="lg:col-span-5 bg-white border border-[#E9E9E9] p-7">
+            <div className="aspect-[4/3] mb-6 border border-[#E9E9E9] overflow-hidden">
               <MediaFrame
                 imageKey="agronomy"
                 alt={isFr ? 'Agriculture durable dans le Nord ivoirien' : 'Sustainable cotton farming in northern Côte d’Ivoire'}
                 className="w-full h-full object-cover"
               />
             </div>
-            <h3 className="font-display text-xl font-bold text-[#1D2D44]">
+            <h3 className="font-display text-xl font-bold text-[#111111]">
               {isFr ? 'Engagements environnementaux' : 'Environmental Stewardship'}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#1D2D44]/80 leading-relaxed list-disc pl-5">
+            <ul className="mt-4 space-y-3 text-sm text-[#111111]/80 leading-relaxed list-disc pl-5">
               <li>
                 {isFr
                   ? 'Valorisation énergétique des coques de graines de coton en biomasse sur le site de Kong.'

@@ -50,10 +50,10 @@ export function TextilePolePage({ locale, metrics, onNavigate }: TextilePolePage
 
   return (
     <div>
-      <section className="bg-[#1B4332] text-white py-14 lg:py-20">
+      <section className="bg-[#0A5C36] text-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs font-semibold tracking-wider text-[#BC6C25] bg-white/10 self-start px-3 py-1">
+            <p className="text-xs font-semibold tracking-wider text-[#A85200] bg-white/10 self-start px-3 py-1">
               {isFr ? 'PÔLE TEXTILE · SYNERGIE COIC – UNIWAX' : 'TEXTILE POLE · COIC – UNIWAX SYNERGY'}
             </p>
             <h1 className="mt-4 font-display text-3xl sm:text-4xl font-bold leading-tight">
@@ -93,25 +93,25 @@ export function TextilePolePage({ locale, metrics, onNavigate }: TextilePolePage
 
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1D2D44]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">
             {isFr ? 'Trois piliers de transformation industrielle' : 'Three Pillars of Industrial Integration'}
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
             {pillars.map((p) => (
-              <div key={p.num} className="p-7 border border-[#E2E7E4] bg-[#F5F7F6]">
-                <span className="font-mono text-sm font-medium text-[#BC6C25]">{p.num}.</span>
-                <h3 className="mt-3 font-display text-lg font-bold text-[#1D2D44]">{p.title}</h3>
-                <p className="mt-3 text-sm text-[#1D2D44]/80 leading-relaxed">{p.desc}</p>
+              <div key={p.num} className="p-7 border border-[#E9E9E9] bg-[#F7F5F2]">
+                <span className="font-mono text-sm font-medium text-[#A85200]">{p.num}.</span>
+                <h3 className="mt-3 font-display text-lg font-bold text-[#111111]">{p.title}</h3>
+                <p className="mt-3 text-sm text-[#111111]/80 leading-relaxed">{p.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 p-8 border border-[#E2E7E4] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="mt-12 p-8 border border-[#E9E9E9] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <h3 className="font-display text-xl font-bold text-[#1D2D44]">
+              <h3 className="font-display text-xl font-bold text-[#111111]">
                 {isFr ? 'Partenariats textiles & approvisionnements industriels' : 'Textile Partnerships & Industrial Supply'}
               </h3>
-              <p className="mt-1 text-sm text-[#1D2D44]/75">
+              <p className="mt-1 text-sm text-[#111111]/75">
                 {isFr
                   ? 'Échangez avec notre direction commerciale et textile pour tout projet de co-développement ou de sous-traitance.'
                   : 'Connect with our commercial and textile team for co-development or B2B sourcing inquiries.'}
@@ -120,7 +120,7 @@ export function TextilePolePage({ locale, metrics, onNavigate }: TextilePolePage
             <button
               type="button"
               onClick={() => onNavigate(getRoutePath('contact', locale))}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-display font-semibold text-white bg-[#BC6C25] hover:bg-[#9B551A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-display font-semibold text-white bg-[#A85200] hover:bg-[#8A4300] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{isFr ? 'Contacter le Pôle Textile' : 'Contact Textile Team'}</span>
               <ArrowRight className="w-4 h-4" />

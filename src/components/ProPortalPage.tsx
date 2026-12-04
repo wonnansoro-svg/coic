@@ -186,26 +186,26 @@ export function ProPortalPage({
 
   return (
     <div>
-      <section className="bg-[#F5F7F6] border-b border-[#E2E7E4] py-12 lg:py-16">
+      <section className="bg-[#F7F5F2] border-b border-[#E9E9E9] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+          <p className="text-xs font-semibold tracking-wider text-[#A85200]">
             {isFr ? 'ESPACE PRO & CARRIÈRES' : 'PRO PORTAL & CAREERS'}
           </p>
-          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#1D2D44] max-w-3xl">
+          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#111111] max-w-3xl">
             {isFr
               ? 'Export B2B, Appels d’Offres Fournisseurs & Recrutement'
               : 'B2B Cotton Export, Supplier Tenders & Careers'}
           </h1>
 
           {/* Segmented Functional Workspace Tabs */}
-          <div className="mt-8 inline-flex flex-wrap gap-1 p-1 bg-white border border-[#E2E7E4]">
+          <div className="mt-8 inline-flex flex-wrap gap-1 p-1 bg-white border border-[#E9E9E9]">
             <button
               type="button"
               onClick={() => setActiveTab('export')}
               className={`px-4 py-2.5 text-xs sm:text-sm font-display font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'export'
-                  ? 'bg-[#1B4332] text-white'
-                  : 'text-[#1D2D44] hover:bg-[#F5F7F6]'
+                  ? 'bg-[#0A5C36] text-white'
+                  : 'text-[#111111] hover:bg-[#F7F5F2]'
               }`}
             >
               {isFr ? 'Espace Export B2B' : 'B2B Export Desk'}
@@ -215,8 +215,8 @@ export function ProPortalPage({
               onClick={() => setActiveTab('tenders')}
               className={`px-4 py-2.5 text-xs sm:text-sm font-display font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'tenders'
-                  ? 'bg-[#1B4332] text-white'
-                  : 'text-[#1D2D44] hover:bg-[#F5F7F6]'
+                  ? 'bg-[#0A5C36] text-white'
+                  : 'text-[#111111] hover:bg-[#F7F5F2]'
               }`}
             >
               {isFr ? `Appels d’Offres (${tenders.filter((t) => t.status === 'open').length})` : `Open Tenders (${tenders.filter((t) => t.status === 'open').length})`}
@@ -226,8 +226,8 @@ export function ProPortalPage({
               onClick={() => setActiveTab('recruitment')}
               className={`px-4 py-2.5 text-xs sm:text-sm font-display font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'recruitment'
-                  ? 'bg-[#1B4332] text-white'
-                  : 'text-[#1D2D44] hover:bg-[#F5F7F6]'
+                  ? 'bg-[#0A5C36] text-white'
+                  : 'text-[#111111] hover:bg-[#F7F5F2]'
               }`}
             >
               {isFr ? `Recrutement (${jobs.filter((j) => j.status === 'open').length})` : `Careers (${jobs.filter((j) => j.status === 'open').length})`}
@@ -242,20 +242,20 @@ export function ProPortalPage({
           {activeTab === 'export' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-5 space-y-6">
-                <h2 className="font-display text-2xl font-bold text-[#1D2D44]">
+                <h2 className="font-display text-2xl font-bold text-[#111111]">
                   {isFr ? 'Négoce international de fibre & graines' : 'International Lint & Cottonseed Trading'}
                 </h2>
-                <p className="text-sm sm:text-base text-[#1D2D44]/80 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed">
                   {isFr
                     ? 'Notre direction commerciale traite directement avec les négociants internationaux et filatures sous Incoterms FOB Abidjan/San-Pédro ou CIF port de destination. Toutes les demandes sont routées vers export@coic-sa.ci.'
                     : 'Our export desk contracts directly with global cotton merchants and spinning mills on FOB Abidjan/San-Pédro or CIF terms. All inquiries route directly to export@coic-sa.ci.'}
                 </p>
 
-                <div className="p-6 bg-[#F5F7F6] border border-[#E2E7E4] space-y-3 text-sm">
-                  <p className="font-display font-bold text-[#1B4332]">
+                <div className="p-6 bg-[#F7F5F2] border border-[#E9E9E9] space-y-3 text-sm">
+                  <p className="font-display font-bold text-[#0A5C36]">
                     {isFr ? 'Spécifications standards disponibles' : 'Available Standard Grades'}
                   </p>
-                  <ul className="space-y-2 text-[#1D2D44]/85 font-mono text-xs">
+                  <ul className="space-y-2 text-[#111111]/85 font-mono text-xs">
                     <li>· BEMA (Strict Middling · 1-5/32" · Mic 3.8–4.3)</li>
                     <li>· KABA (Middling · 1-1/8" · Mic 3.8–4.4)</li>
                     <li>· LAMA (Strict Low Middling · 1-1/8")</li>
@@ -264,7 +264,7 @@ export function ProPortalPage({
                   <div className="pt-3">
                     <a
                       href={`/api/documents/doc-fiche-fibre-hvi/download?lang=${locale}`}
-                      className="inline-flex items-center gap-2 text-xs font-display font-semibold text-[#BC6C25] hover:underline"
+                      className="inline-flex items-center gap-2 text-xs font-display font-semibold text-[#A85200] hover:underline"
                     >
                       <Download className="w-4 h-4" />
                       <span>{isFr ? 'Télécharger la Fiche Technique HVI (PDF)' : 'Download HVI Technical Datasheet (PDF)'}</span>
@@ -273,20 +273,20 @@ export function ProPortalPage({
                 </div>
               </div>
 
-              <div className="lg:col-span-7 border border-[#E2E7E4] p-7 bg-white">
-                <h3 className="font-display text-xl font-bold text-[#1D2D44]">
+              <div className="lg:col-span-7 border border-[#E9E9E9] p-7 bg-white">
+                <h3 className="font-display text-xl font-bold text-[#111111]">
                   {isFr ? 'Demande de cotation Export B2B' : 'B2B Export Quotation Request'}
                 </h3>
 
                 {expAck && (
-                  <div className="mt-5 p-5 bg-[#F5F7F6] border border-[#1B4332] text-sm">
-                    <div className="flex items-center gap-2 font-semibold text-[#1B4332]">
+                  <div className="mt-5 p-5 bg-[#F7F5F2] border border-[#0A5C36] text-sm">
+                    <div className="flex items-center gap-2 font-semibold text-[#0A5C36]">
                       <CheckCircle2 className="w-5 h-5" />
                       <span>
                         {isFr ? 'Accusé de réception automatique' : 'Automated Receipt Confirmation'}
                       </span>
                     </div>
-                    <p className="mt-2 text-[#1D2D44]/85">
+                    <p className="mt-2 text-[#111111]/85">
                       {isFr ? 'Référence dossier :' : 'Reference:'}{' '}
                       <strong className="font-mono">{expAck.referenceCode}</strong> ·{' '}
                       {isFr ? 'Routé vers' : 'Routed to'} <strong className="font-mono">{expAck.routedEmail}</strong>
@@ -301,7 +301,7 @@ export function ProPortalPage({
                 <form onSubmit={handleExportSubmit} className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         {isFr ? 'Nom & Prénom *' : 'Full Name *'}
                       </label>
                       <input
@@ -309,11 +309,11 @@ export function ProPortalPage({
                         required
                         value={expName}
                         onChange={(e) => setExpName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] focus:border-[#0A5C36] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         {isFr ? 'Email professionnel *' : 'Corporate Email *'}
                       </label>
                       <input
@@ -321,14 +321,14 @@ export function ProPortalPage({
                         required
                         value={expEmail}
                         onChange={(e) => setExpEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] focus:border-[#0A5C36] outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         {isFr ? 'Société / Maison de négoce *' : 'Company / Trading House *'}
                       </label>
                       <input
@@ -336,17 +336,17 @@ export function ProPortalPage({
                         required
                         value={expCompany}
                         onChange={(e) => setExpCompany(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] focus:border-[#0A5C36] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         {isFr ? 'Produit & Grade' : 'Product & Grade'}
                       </label>
                       <select
                         value={expProduct}
                         onChange={(e) => setExpProduct(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] bg-white focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] bg-white focus:border-[#0A5C36] outline-none"
                       >
                         <option value="Fibre de coton — BEMA / KABA">Fibre — BEMA / KABA (1-1/8" - 1-5/32")</option>
                         <option value="Fibre de coton — LAMA">Fibre — LAMA (Strict Low Middling)</option>
@@ -357,7 +357,7 @@ export function ProPortalPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         {isFr ? 'Volume estimé (Tonnes métriques)' : 'Estimated Volume (Metric Tons)'}
                       </label>
                       <input
@@ -365,17 +365,17 @@ export function ProPortalPage({
                         min={20}
                         value={expVolume}
                         onChange={(e) => setExpVolume(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#E2E7E4] focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#E9E9E9] focus:border-[#0A5C36] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                         Incoterm
                       </label>
                       <select
                         value={expIncoterm}
                         onChange={(e) => setExpIncoterm(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] bg-white focus:border-[#1B4332] outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] bg-white focus:border-[#0A5C36] outline-none"
                       >
                         <option value="FOB Abidjan">FOB Abidjan</option>
                         <option value="FOB San-Pédro">FOB San-Pédro</option>
@@ -385,21 +385,21 @@ export function ProPortalPage({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1D2D44] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                       {isFr ? 'Fenêtre d’embarquement & spécifications HVI souhaitées' : 'Shipment window & HVI requirements'}
                     </label>
                     <textarea
                       rows={3}
                       value={expNotes}
                       onChange={(e) => setExpNotes(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#E2E7E4] focus:border-[#1B4332] outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#E9E9E9] focus:border-[#0A5C36] outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={expLoading}
-                    className="px-6 py-3 text-sm font-display font-semibold text-white bg-[#BC6C25] hover:bg-[#9B551A] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="px-6 py-3 text-sm font-display font-semibold text-white bg-[#A85200] hover:bg-[#8A4300] disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     {expLoading
                       ? isFr ? 'Envoi en cours...' : 'Sending...'
@@ -415,17 +415,17 @@ export function ProPortalPage({
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-[#1D2D44]">
+                  <h2 className="font-display text-2xl font-bold text-[#111111]">
                     {isFr ? 'Portail des Appels d’Offres Fournisseurs' : 'Supplier Tenders & Procurement Portal'}
                   </h2>
-                  <p className="mt-1 text-sm text-[#1D2D44]/75">
+                  <p className="mt-1 text-sm text-[#111111]/75">
                     {isFr
                       ? 'Téléchargez les dossiers techniques (PDF) et soumettez vos questions à achats@coic-sa.ci.'
                       : 'Download official tender dossiers (PDF) and submit clarifications to achats@coic-sa.ci.'}
                   </p>
                 </div>
 
-                <div className="inline-flex p-1 bg-[#F5F7F6] border border-[#E2E7E4] self-start">
+                <div className="inline-flex p-1 bg-[#F7F5F2] border border-[#E9E9E9] self-start">
                   {(['all', 'open', 'closed'] as const).map((status) => (
                     <button
                       key={status}
@@ -433,8 +433,8 @@ export function ProPortalPage({
                       onClick={() => setTenderStatusFilter(status)}
                       className={`px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                         tenderStatusFilter === status
-                          ? 'bg-white text-[#1B4332] shadow-xs'
-                          : 'text-[#1D2D44]/70 hover:text-[#1D2D44]'
+                          ? 'bg-white text-[#0A5C36] shadow-xs'
+                          : 'text-[#111111]/70 hover:text-[#111111]'
                       }`}
                     >
                       {status === 'all'
@@ -447,14 +447,14 @@ export function ProPortalPage({
                 </div>
               </div>
 
-              <div className="divide-y divide-[#E2E7E4] border border-[#E2E7E4]">
+              <div className="divide-y divide-[#E9E9E9] border border-[#E9E9E9]">
                 {filteredTenders.map((tender) => (
                   <div key={tender.id} className="p-6 bg-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div className="space-y-2 max-w-3xl">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums text-[#1D2D44]/65">
-                        <span className="font-semibold text-[#1B4332]">{tender.reference}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums text-[#111111]/65">
+                        <span className="font-semibold text-[#0A5C36]">{tender.reference}</span>
                         <span aria-hidden="true">·</span>
-                        <span className={tender.status === 'open' ? 'text-[#BC6C25] font-semibold' : ''}>
+                        <span className={tender.status === 'open' ? 'text-[#A85200] font-semibold' : ''}>
                           {tender.status === 'open'
                             ? isFr ? 'OUVERT' : 'OPEN'
                             : isFr ? 'CLÔTURÉ' : 'CLOSED'}
@@ -466,10 +466,10 @@ export function ProPortalPage({
                         <span aria-hidden="true">·</span>
                         <span>{tender.location}</span>
                       </div>
-                      <h3 className="font-display text-lg font-bold text-[#1D2D44]">
+                      <h3 className="font-display text-lg font-bold text-[#111111]">
                         {isFr ? tender.titleFr : tender.titleEn}
                       </h3>
-                      <p className="text-sm text-[#1D2D44]/75 leading-relaxed">
+                      <p className="text-sm text-[#111111]/75 leading-relaxed">
                         {isFr ? tender.descriptionFr : tender.descriptionEn}
                       </p>
                     </div>
@@ -477,7 +477,7 @@ export function ProPortalPage({
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <a
                         href={`/api/tenders/${tender.id}/download?lang=${locale}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-display font-semibold text-[#1B4332] border border-[#1B4332] hover:bg-[#1B4332] hover:text-white transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-display font-semibold text-[#0A5C36] border border-[#0A5C36] hover:bg-[#0A5C36] hover:text-white transition-colors whitespace-nowrap"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{isFr ? 'Télécharger DAO (PDF)' : 'Download Tender PDF'}</span>
@@ -489,7 +489,7 @@ export function ProPortalPage({
                             setSelectedTender(tender);
                             setSupAck(null);
                           }}
-                          className="px-4 py-2.5 text-xs font-display font-semibold text-white bg-[#BC6C25] hover:bg-[#9B551A] transition-colors whitespace-nowrap cursor-pointer"
+                          className="px-4 py-2.5 text-xs font-display font-semibold text-white bg-[#A85200] hover:bg-[#8A4300] transition-colors whitespace-nowrap cursor-pointer"
                         >
                           {isFr ? 'Manifestation d’intérêt' : 'Submit Bid / Inquiry'}
                         </button>
@@ -500,25 +500,25 @@ export function ProPortalPage({
               </div>
 
               {selectedTender && (
-                <div className="p-7 border border-[#1B4332] bg-[#F5F7F6]">
+                <div className="p-7 border border-[#0A5C36] bg-[#F7F5F2]">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs font-mono text-[#BC6C25]">{selectedTender.reference}</p>
-                      <h3 className="mt-1 font-display text-lg font-bold text-[#1D2D44]">
+                      <p className="text-xs font-mono text-[#A85200]">{selectedTender.reference}</p>
+                      <h3 className="mt-1 font-display text-lg font-bold text-[#111111]">
                         {isFr ? 'Déposer une manifestation d’intérêt fournisseur' : 'Submit Supplier Bid Inquiry'}
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedTender(null)}
-                      className="text-xs font-semibold text-[#1D2D44]/70 hover:text-[#1D2D44] cursor-pointer"
+                      className="text-xs font-semibold text-[#111111]/70 hover:text-[#111111] cursor-pointer"
                     >
                       {isFr ? 'Fermer' : 'Close'}
                     </button>
                   </div>
 
                   {supAck && (
-                    <div className="mt-4 p-4 bg-white border border-[#1B4332] text-sm">
+                    <div className="mt-4 p-4 bg-white border border-[#0A5C36] text-sm">
                       <strong>{supAck.referenceCode}</strong> — {isFr ? 'Dossier routé vers' : 'Routed to'}{' '}
                       <span className="font-mono">{supAck.routedEmail}</span>
                     </div>
@@ -532,7 +532,7 @@ export function ProPortalPage({
                       placeholder={isFr ? 'Nom du responsable *' : 'Contact Name *'}
                       value={supName}
                       onChange={(e) => setSupName(e.target.value)}
-                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E2E7E4]"
+                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E9E9E9]"
                     />
                     <input
                       type="email"
@@ -540,7 +540,7 @@ export function ProPortalPage({
                       placeholder={isFr ? 'Email entreprise *' : 'Company Email *'}
                       value={supEmail}
                       onChange={(e) => setSupEmail(e.target.value)}
-                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E2E7E4]"
+                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E9E9E9]"
                     />
                     <input
                       type="text"
@@ -548,7 +548,7 @@ export function ProPortalPage({
                       placeholder={isFr ? 'Raison sociale / RCCM *' : 'Company Name *'}
                       value={supCompany}
                       onChange={(e) => setSupCompany(e.target.value)}
-                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E2E7E4]"
+                      className="px-3.5 py-2.5 text-sm bg-white border border-[#E9E9E9]"
                     />
                     <textarea
                       rows={2}
@@ -556,13 +556,13 @@ export function ProPortalPage({
                       placeholder={isFr ? 'Précisions techniques ou demande de visite de site...' : 'Technical clarifications or bid note...'}
                       value={supMessage}
                       onChange={(e) => setSupMessage(e.target.value)}
-                      className="sm:col-span-3 px-3.5 py-2.5 text-sm bg-white border border-[#E2E7E4]"
+                      className="sm:col-span-3 px-3.5 py-2.5 text-sm bg-white border border-[#E9E9E9]"
                     />
                     <div className="sm:col-span-3">
                       <button
                         type="submit"
                         disabled={supLoading}
-                        className="px-5 py-2.5 text-sm font-display font-semibold text-white bg-[#1B4332] hover:bg-[#122E22] cursor-pointer"
+                        className="px-5 py-2.5 text-sm font-display font-semibold text-white bg-[#0A5C36] hover:bg-[#063F24] cursor-pointer"
                       >
                         {supLoading ? '...' : isFr ? 'Envoyer à achats@coic-sa.ci' : 'Send to achats@coic-sa.ci'}
                       </button>
@@ -577,17 +577,17 @@ export function ProPortalPage({
           {activeTab === 'recruitment' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-5">
-                <h2 className="font-display text-2xl font-bold text-[#1D2D44]">
+                <h2 className="font-display text-2xl font-bold text-[#111111]">
                   {isFr ? 'Postes ouverts & Talents industriels' : 'Open Positions & Industrial Careers'}
                 </h2>
 
-                <div className="divide-y divide-[#E2E7E4] border border-[#E2E7E4]">
+                <div className="divide-y divide-[#E9E9E9] border border-[#E9E9E9]">
                   {jobs.map((job) => {
                     const selected = selectedJob?.id === job.id;
                     return (
-                      <div key={job.id} className={`p-6 ${selected ? 'bg-[#F5F7F6]' : 'bg-white'}`}>
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#1D2D44]/65">
-                          <span className="font-semibold text-[#BC6C25]">{job.reference}</span>
+                      <div key={job.id} className={`p-6 ${selected ? 'bg-[#F7F5F2]' : 'bg-white'}`}>
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#111111]/65">
+                          <span className="font-semibold text-[#A85200]">{job.reference}</span>
                           <span aria-hidden="true">·</span>
                           <span>{job.contractType}</span>
                           <span aria-hidden="true">·</span>
@@ -595,13 +595,13 @@ export function ProPortalPage({
                           <span aria-hidden="true">·</span>
                           <span>{job.department}</span>
                         </div>
-                        <h3 className="mt-2 font-display text-lg font-bold text-[#1D2D44]">
+                        <h3 className="mt-2 font-display text-lg font-bold text-[#111111]">
                           {isFr ? job.titleFr : job.titleEn}
                         </h3>
-                        <p className="mt-2 text-sm text-[#1D2D44]/80 leading-relaxed">
+                        <p className="mt-2 text-sm text-[#111111]/80 leading-relaxed">
                           {isFr ? job.descriptionFr : job.descriptionEn}
                         </p>
-                        <ul className="mt-3 space-y-1 text-xs text-[#1D2D44]/75 list-disc pl-4">
+                        <ul className="mt-3 space-y-1 text-xs text-[#111111]/75 list-disc pl-4">
                           {(isFr ? job.requirementsFr : job.requirementsEn).map((req) => (
                             <li key={req}>{req}</li>
                           ))}
@@ -614,7 +614,7 @@ export function ProPortalPage({
                               setSelectedJob(job);
                               setCandAck(null);
                             }}
-                            className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#1B4332] hover:bg-[#122E22] disabled:bg-neutral-400 transition-colors cursor-pointer"
+                            className="px-4 py-2 text-xs font-display font-semibold text-white bg-[#0A5C36] hover:bg-[#063F24] disabled:bg-neutral-400 transition-colors cursor-pointer"
                           >
                             {job.status === 'closed'
                               ? isFr ? 'Poste pourvu' : 'Closed'
@@ -627,24 +627,24 @@ export function ProPortalPage({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 border border-[#E2E7E4] p-7 bg-[#F5F7F6]">
-                <h3 className="font-display text-xl font-bold text-[#1D2D44]">
+              <div className="lg:col-span-5 border border-[#E9E9E9] p-7 bg-[#F7F5F2]">
+                <h3 className="font-display text-xl font-bold text-[#111111]">
                   {selectedJob
                     ? `${isFr ? 'Candidature :' : 'Application:'} ${selectedJob.reference}`
                     : isFr ? 'Sélectionnez une offre pour postuler' : 'Select a role to apply'}
                 </h3>
-                <p className="mt-1 text-xs text-[#1D2D44]/70">
+                <p className="mt-1 text-xs text-[#111111]/70">
                   {isFr
                     ? 'Transmission directe et confidentielle vers rh@coic-sa.ci.'
                     : 'Direct confidential routing to rh@coic-sa.ci.'}
                 </p>
 
                 {candAck && (
-                  <div className="mt-4 p-4 bg-white border border-[#1B4332] text-sm">
-                    <p className="font-semibold text-[#1B4332]">
+                  <div className="mt-4 p-4 bg-white border border-[#0A5C36] text-sm">
+                    <p className="font-semibold text-[#0A5C36]">
                       {isFr ? 'Candidature enregistrée' : 'Application received'} ({candAck.referenceCode})
                     </p>
-                    <p className="text-xs text-[#1D2D44]/75 mt-1">
+                    <p className="text-xs text-[#111111]/75 mt-1">
                       {isFr ? 'Routée vers' : 'Routed to'} {candAck.routedEmail}
                     </p>
                   </div>
@@ -663,7 +663,7 @@ export function ProPortalPage({
                       disabled={!selectedJob}
                       value={candName}
                       onChange={(e) => setCandName(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#E2E7E4] disabled:opacity-60"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E9E9E9] disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -674,7 +674,7 @@ export function ProPortalPage({
                       disabled={!selectedJob}
                       value={candEmail}
                       onChange={(e) => setCandEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#E2E7E4] disabled:opacity-60"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E9E9E9] disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -687,7 +687,7 @@ export function ProPortalPage({
                       disabled={!selectedJob}
                       value={candPhone}
                       onChange={(e) => setCandPhone(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#E2E7E4] disabled:opacity-60"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E9E9E9] disabled:opacity-60"
                     />
                   </div>
 
@@ -695,8 +695,8 @@ export function ProPortalPage({
                     <label className="block text-xs font-semibold mb-1">
                       CV (PDF / DOCX) *
                     </label>
-                    <label className="flex items-center gap-2 px-3 py-2.5 text-xs bg-white border border-dashed border-[#1B4332] cursor-pointer">
-                      <FileUp className="w-4 h-4 text-[#1B4332]" />
+                    <label className="flex items-center gap-2 px-3 py-2.5 text-xs bg-white border border-dashed border-[#0A5C36] cursor-pointer">
+                      <FileUp className="w-4 h-4 text-[#0A5C36]" />
                       <span className="truncate">
                         {cvFileName || (isFr ? 'Joindre votre CV...' : 'Attach your CV...')}
                       </span>
@@ -714,8 +714,8 @@ export function ProPortalPage({
                     <label className="block text-xs font-semibold mb-1">
                       {isFr ? 'Lettre de motivation (PDF / DOCX)' : 'Cover Letter (PDF / DOCX)'}
                     </label>
-                    <label className="flex items-center gap-2 px-3 py-2.5 text-xs bg-white border border-dashed border-[#E2E7E4] cursor-pointer">
-                      <FileUp className="w-4 h-4 text-[#1D2D44]/60" />
+                    <label className="flex items-center gap-2 px-3 py-2.5 text-xs bg-white border border-dashed border-[#E9E9E9] cursor-pointer">
+                      <FileUp className="w-4 h-4 text-[#111111]/60" />
                       <span className="truncate">
                         {lmFileName || (isFr ? 'Joindre votre lettre...' : 'Attach cover letter...')}
                       </span>
@@ -738,14 +738,14 @@ export function ProPortalPage({
                       disabled={!selectedJob}
                       value={candNotes}
                       onChange={(e) => setCandNotes(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#E2E7E4] disabled:opacity-60"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#E9E9E9] disabled:opacity-60"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={!selectedJob || candLoading}
-                    className="w-full px-5 py-3 text-sm font-display font-semibold text-white bg-[#BC6C25] hover:bg-[#9B551A] disabled:opacity-50 transition-colors cursor-pointer"
+                    className="w-full px-5 py-3 text-sm font-display font-semibold text-white bg-[#A85200] hover:bg-[#8A4300] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     {candLoading
                       ? '...'

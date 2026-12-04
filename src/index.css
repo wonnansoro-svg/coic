@@ -1,25 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-impact: "Anton", "Oswald", Impact, ui-sans-serif, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-forest: #1B4332;
-  --color-forest-deep: #122E22;
-  --color-ochre: #BC6C25;
-  --color-ochre-dark: #9B551A;
-  --color-anthracite: #1D2D44;
-  --color-mist: #F5F7F6;
-  --color-hairline: #E2E7E4;
+  /* Couleurs du logo COIC SA = couleurs du drapeau ivoirien */
+  --color-ci-orange: #F77F00;
+  --color-ci-green: #009E60;
+  /* Variantes lisibles (contraste AA) pour le texte et les boutons à texte blanc */
+  --color-orange-ink: #A85200;
+  --color-green-ink: #007A47;
+  --color-forest: #0A5C36;
+  --color-forest-deep: #063F24;
+  --color-ochre: #A85200;
+  --color-ochre-dark: #8A4300;
+  /* Neutres */
+  --color-ink: #0A0A0A;
+  --color-anthracite: #111111;
+  --color-paper: #F7F5F2;
+  --color-mist: #F7F5F2;
+  --color-hairline: #E9E9E9;
+  /* Couleur de respiration : vert coton */
+  --color-breath: #DDEFD9;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #1D2D44;
+    color: #111111;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html.lenis-on {
+    scroll-behavior: auto;
+  }
+
+  html.lenis-on,
+  html.lenis-on body {
+    height: auto;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -28,13 +54,87 @@
   }
 
   :focus-visible {
-    outline: 2px solid #BC6C25;
-    outline-offset: 2px;
+    outline: 2px solid #F77F00;
+    outline-offset: 3px;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Titres « impact » : ultra-condensés, gras, majuscules */
+.type-impact {
+  font-family: var(--font-impact);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+/* Titres « élégance » : grotesque fine, minuscules */
+.type-elegant {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* Petits libellés en majuscules espacées */
+.type-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke-width: 1.5px;
+  -webkit-text-stroke-color: var(--outline-color, #0A0A0A);
+}
+
+/* Lignes masquées pour les révélations ligne par ligne */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+/* Bande défilante */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Afficheur à palettes */
+@keyframes flap {
+  0% { transform: rotateX(90deg); opacity: 0.2; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+.flap-char {
+  animation: flap 120ms ease-out;
+  transform-origin: 50% 50%;
+}
+
+/* Curseur personnalisé : masquer le curseur natif uniquement quand il est actif */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,4 +146,20 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Masques SplitText : marge pour ne pas couper les accents des majuscules (É, È, À…) */
+.reveal-line-mask {
+  padding-top: 0.16em;
+  margin-top: -0.16em;
+  padding-bottom: 0.04em;
+}
+.line-mask {
+  padding-top: 0.16em;
+  margin-top: -0.16em;
 }

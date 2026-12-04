@@ -171,17 +171,17 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
   return (
     <div>
       {/* Page Header */}
-      <section className="bg-[#F5F7F6] border-b border-[#E2E7E4] py-12 lg:py-16">
+      <section className="bg-[#F7F5F2] border-b border-[#E9E9E9] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+          <p className="text-xs font-semibold tracking-wider text-[#A85200]">
             {isFr ? 'LE GROUPE COIC SA' : 'THE GROUP COIC SA'}
           </p>
-          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#1D2D44] max-w-3xl">
+          <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#111111] max-w-3xl">
             {isFr
               ? 'Un champion agro-industriel enraciné en Côte d’Ivoire'
               : 'An integrated agro-industrial leader rooted in Côte d’Ivoire'}
           </h1>
-          <p className="mt-4 text-base text-[#1D2D44]/75 max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base text-[#111111]/75 max-w-2xl leading-relaxed">
             {isFr
               ? `Membre actif d’Intercoton et de l’APROCOT-CI, COIC SA réunit ${new Intl.NumberFormat('fr-FR').format(metrics.producersCount)} producteurs partenaires et transforme localement la richesse cotonnière nationale.`
               : `An active member of Intercoton and APROCOT-CI, COIC SA partners with ${new Intl.NumberFormat('en-US').format(metrics.producersCount)} cotton farmers to drive industrial value in Côte d’Ivoire.`}
@@ -190,10 +190,10 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
       </section>
 
       {/* Chairman's Message (Editorial Drop-Cap & Portrait) */}
-      <section className="py-16 lg:py-20 bg-white border-b border-[#E2E7E4]">
+      <section className="py-16 lg:py-20 bg-white border-b border-[#E9E9E9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4">
-            <div className="aspect-[3/4] border border-[#E2E7E4] overflow-hidden">
+            <div className="aspect-[3/4] border border-[#E9E9E9] overflow-hidden">
               <MediaFrame
                 imageKey="chairman"
                 alt="M. Koffi N’Guessan — Président du Conseil d’Administration de COIC SA"
@@ -207,25 +207,25 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
           </div>
 
           <div className="lg:col-span-8 max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+            <p className="text-xs font-semibold tracking-wider text-[#A85200]">
               {isFr ? 'MOT DU PRÉSIDENT' : 'CHAIRMAN’S MESSAGE'}
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#1D2D44]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
               {isFr
                 ? '« Bâtir une souveraineté cotonnière et textile durable »'
                 : '“Building lasting cotton and textile sovereignty”'}
             </h2>
 
-            <div className="mt-6 py-5 border-t border-b border-[#E2E7E4]">
-              <p className="font-display text-lg italic text-[#1B4332] leading-relaxed">
+            <div className="mt-6 py-5 border-t border-b border-[#E9E9E9]">
+              <p className="font-display text-lg italic text-[#0A5C36] leading-relaxed">
                 {isFr
                   ? '« Notre responsabilité dépasse l’égrenage industriel : elle commence dans chaque parcelle du Nord et se prolonge désormais jusqu’aux métiers à tisser d’Abidjan. »'
                   : '“Our responsibility goes far beyond industrial ginning: it starts on every northern family farm and now extends directly to our textile looms in Abidjan.”'}
               </p>
             </div>
 
-            <div className="mt-6 space-y-4 text-base text-[#1D2D44]/85 leading-[1.75]">
-              <p className="first-letter:text-5xl first-letter:font-display first-letter:font-bold first-letter:text-[#1B4332] first-letter:float-left first-letter:mr-3 first-letter:mt-1">
+            <div className="mt-6 space-y-4 text-base text-[#111111]/85 leading-[1.75]">
+              <p className="first-letter:text-5xl first-letter:font-display first-letter:font-bold first-letter:text-[#0A5C36] first-letter:float-left first-letter:mr-3 first-letter:mt-1">
                 {isFr
                   ? 'Depuis sa création, la Compagnie Ivoirienne de Coton s’est donné pour mission de sécuriser le revenu des producteurs du Poro, du Tchologo et de la Bagoué tout en hissant la fibre ivoirienne aux meilleurs standards internationaux.'
                   : 'Since its founding, Compagnie Ivoirienne de Coton has pursued a dual mission: securing sustainable livelihoods for farmers across Poro, Tchologo, and Bagoué while elevating Ivorian lint to top-tier international specifications.'}
@@ -235,7 +235,7 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                   ? 'En devenant l’actionnaire majoritaire d’Uniwax à hauteur de 72,29 % en septembre 2026, notre groupe franchit un palier historique. Cette intégration « de la graine au textile » offre à nos partenaires financiers, clients export et institutions publiques une visibilité industrielle inédite en Afrique de l’Ouest.'
                   : 'By acquiring a 72.29% majority stake in Uniwax in September 2026, our group reaches a historic milestone. This “seed-to-textile” vertical model provides our banking partners, export buyers, and public institutions with unmatched industrial resilience in West Africa.'}
               </p>
-              <p className="font-display font-semibold text-[#1D2D44] pt-2">
+              <p className="font-display font-semibold text-[#111111] pt-2">
                 M. Koffi N’Guessan — {isFr ? 'Président du Conseil d’Administration' : 'Chairman of the Board'}
               </p>
             </div>
@@ -244,24 +244,24 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
       </section>
 
       {/* History & Governance */}
-      <section className="py-16 lg:py-20 bg-[#F5F7F6] border-b border-[#E2E7E4]">
+      <section className="py-16 lg:py-20 bg-[#F7F5F2] border-b border-[#E9E9E9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+            <p className="text-xs font-semibold tracking-wider text-[#A85200]">
               {isFr ? 'HISTORIQUE & VISION' : 'HISTORY & VISION'}
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-[#1D2D44]">
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#111111]">
               {isFr ? 'Une trajectoire d’investissement continu' : 'A decade of continuous industrial investment'}
             </h2>
-            <div className="mt-8 border-t border-[#E2E7E4]">
+            <div className="mt-8 border-t border-[#E9E9E9]">
               {milestones.map((m) => (
-                <div key={m.year} className="py-5 border-b border-[#E2E7E4] grid grid-cols-12 gap-4">
-                  <div className="col-span-3 font-mono text-sm font-medium text-[#BC6C25] tabular-nums">
+                <div key={m.year} className="py-5 border-b border-[#E9E9E9] grid grid-cols-12 gap-4">
+                  <div className="col-span-3 font-mono text-sm font-medium text-[#A85200] tabular-nums">
                     {m.year}
                   </div>
                   <div className="col-span-9">
-                    <h3 className="font-display text-base font-bold text-[#1D2D44]">{m.title}</h3>
-                    <p className="mt-1 text-sm text-[#1D2D44]/75 leading-relaxed">{m.desc}</p>
+                    <h3 className="font-display text-base font-bold text-[#111111]">{m.title}</h3>
+                    <p className="mt-1 text-sm text-[#111111]/75 leading-relaxed">{m.desc}</p>
                   </div>
                 </div>
               ))}
@@ -269,25 +269,25 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+            <p className="text-xs font-semibold tracking-wider text-[#A85200]">
               {isFr ? 'GOUVERNANCE' : 'CORPORATE GOVERNANCE'}
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-[#1D2D44]">
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#111111]">
               {isFr ? 'Direction & comités spécialisés' : 'Executive leadership & board committees'}
             </h2>
-            <div className="mt-8 bg-white border border-[#E2E7E4] divide-y divide-[#E2E7E4]">
+            <div className="mt-8 bg-white border border-[#E9E9E9] divide-y divide-[#E9E9E9]">
               {governanceBoard.map((member) => (
                 <div key={member.name} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <p className="font-display text-base font-bold text-[#1D2D44]">{member.name}</p>
-                    <p className="text-sm text-[#1B4332] font-semibold">{member.role}</p>
+                    <p className="font-display text-base font-bold text-[#111111]">{member.name}</p>
+                    <p className="text-sm text-[#0A5C36] font-semibold">{member.role}</p>
                   </div>
-                  <p className="text-xs text-[#1D2D44]/65">{member.committee}</p>
+                  <p className="text-xs text-[#111111]/65">{member.committee}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-6 p-5 bg-white border border-[#E2E7E4] text-sm text-[#1D2D44]/80 leading-relaxed">
-              <strong className="text-[#1B4332]">
+            <div className="mt-6 p-5 bg-white border border-[#E9E9E9] text-sm text-[#111111]/80 leading-relaxed">
+              <strong className="text-[#0A5C36]">
                 {isFr ? 'Ancrage institutionnel :' : 'Institutional alignment:'}
               </strong>{' '}
               {isFr
@@ -301,10 +301,10 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
       {/* Interactive Implantation Map */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-wider text-[#BC6C25]">
+          <p className="text-xs font-semibold tracking-wider text-[#A85200]">
             {isFr ? 'CARTE INTERACTIVE DES IMPLANTATIONS' : 'INTERACTIVE FOOTPRINT MAP'}
           </p>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#1D2D44]">
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#111111]">
             {isFr
               ? 'Du bassin cotonnier du Nord aux terminaux d’Abidjan'
               : 'From the Northern Cotton Belt to Abidjan Terminals'}
@@ -312,7 +312,7 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Architectural Vector Map of Côte d'Ivoire */}
-            <div className="lg:col-span-6 bg-[#F5F7F6] border border-[#E2E7E4] p-6 flex items-center justify-center">
+            <div className="lg:col-span-6 bg-[#F7F5F2] border border-[#E9E9E9] p-6 flex items-center justify-center">
               <svg
                 viewBox="0 0 340 400"
                 className="w-full max-w-sm h-auto"
@@ -323,13 +323,13 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                 <path
                   d="M82,42 L155,34 L225,38 L280,58 L292,124 L276,188 L284,262 L268,324 L222,344 L154,354 L94,370 L56,348 L48,284 L62,216 L54,148 L66,86 Z"
                   fill="#FFFFFF"
-                  stroke="#1B4332"
+                  stroke="#0A5C36"
                   strokeWidth="2"
                 />
                 {/* Cotton belt shading */}
                 <path
                   d="M66,86 L82,42 L155,34 L225,38 L280,58 L272,144 L76,144 Z"
-                  fill="#1B4332"
+                  fill="#0A5C36"
                   fillOpacity="0.08"
                 />
                 {/* Corridor rail/road line Korhogo -> Abidjan */}
@@ -338,7 +338,7 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                   y1="88"
                   x2="212"
                   y2="332"
-                  stroke="#BC6C25"
+                  stroke="#A85200"
                   strokeWidth="1.75"
                   strokeDasharray="4 4"
                 />
@@ -347,12 +347,12 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                   y1="126"
                   x2="92"
                   y2="356"
-                  stroke="#1D2D44"
+                  stroke="#111111"
                   strokeWidth="1"
                   strokeOpacity="0.3"
                   strokeDasharray="3 3"
                 />
-                <text x="160" y="25" fontSize="9" fill="#1B4332" fontWeight="600" textAnchor="middle">
+                <text x="160" y="25" fontSize="9" fill="#0A5C36" fontWeight="600" textAnchor="middle">
                   {isFr ? 'BASSIN COTONNIER NORD' : 'NORTHERN COTTON BELT'}
                 </text>
 
@@ -373,14 +373,14 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                         cx={site.x}
                         cy={site.y}
                         r={selected ? 11 : 7}
-                        fill={selected ? '#BC6C25' : '#1B4332'}
+                        fill={selected ? '#A85200' : '#0A5C36'}
                         fillOpacity={selected ? 0.25 : 0.15}
                       />
                       <circle
                         cx={site.x}
                         cy={site.y}
                         r={selected ? 6 : 4.5}
-                        fill={selected ? '#BC6C25' : '#1B4332'}
+                        fill={selected ? '#A85200' : '#0A5C36'}
                         stroke="#FFFFFF"
                         strokeWidth="1.5"
                       />
@@ -389,7 +389,7 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                         y={site.y + 3}
                         fontSize="10"
                         fontWeight={selected ? '700' : '600'}
-                        fill={selected ? '#BC6C25' : '#1D2D44'}
+                        fill={selected ? '#A85200' : '#111111'}
                         textAnchor={site.x > 220 ? 'end' : 'start'}
                       >
                         {site.name}
@@ -410,8 +410,8 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                     onClick={() => setSelectedSiteId(site.id)}
                     className={`px-3 py-2.5 text-left text-xs font-semibold border transition-colors cursor-pointer ${
                       site.id === activeSite.id
-                        ? 'bg-[#1B4332] text-white border-[#1B4332]'
-                        : 'bg-white text-[#1D2D44] border-[#E2E7E4] hover:border-[#1B4332]'
+                        ? 'bg-[#0A5C36] text-white border-[#0A5C36]'
+                        : 'bg-white text-[#111111] border-[#E9E9E9] hover:border-[#0A5C36]'
                     }`}
                   >
                     {site.name}
@@ -419,20 +419,20 @@ export function GroupPage({ locale, metrics }: GroupPageProps) {
                 ))}
               </div>
 
-              <div className="p-7 border border-[#E2E7E4] bg-[#F5F7F6] flex-1 flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#BC6C25]">
+              <div className="p-7 border border-[#E9E9E9] bg-[#F7F5F2] flex-1 flex flex-col justify-center">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#A85200]">
                   <MapPin className="w-4 h-4" />
                   <span>{activeSite.region}</span>
                 </div>
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#1D2D44]">
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#111111]">
                   {activeSite.name}
                 </h3>
-                <p className="mt-1 text-sm font-semibold text-[#1B4332]">
+                <p className="mt-1 text-sm font-semibold text-[#0A5C36]">
                   {isFr ? activeSite.typeFr : activeSite.typeEn}
                 </p>
-                <div className="mt-5 pt-5 border-t border-[#E2E7E4] space-y-3 text-sm text-[#1D2D44]/85">
+                <div className="mt-5 pt-5 border-t border-[#E9E9E9] space-y-3 text-sm text-[#111111]/85">
                   <p>
-                    <span className="font-semibold text-[#1D2D44]">
+                    <span className="font-semibold text-[#111111]">
                       {isFr ? 'Capacité & équipements : ' : 'Capacity & assets: '}
                     </span>
                     <span className="font-mono text-xs sm:text-sm">

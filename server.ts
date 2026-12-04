@@ -12,7 +12,7 @@ import {
 } from './src/types/cms.js';
 import { INITIAL_CMS_STORE } from './server/seedData.js';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'cms-store.json');
 

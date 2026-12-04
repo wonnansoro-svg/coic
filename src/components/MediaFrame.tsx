@@ -22,7 +22,7 @@ export function MediaFrame({
     return (
       <figure className="w-full h-full flex flex-col">
         <div
-          className="w-full h-full min-h-[180px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#1B4332] via-[#1D2D44] to-[#122E22] text-white"
+          className="w-full h-full min-h-[180px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0A5C36] via-[#111111] to-[#063F24] text-white"
           role="img"
           aria-label={alt}
         >
@@ -33,7 +33,7 @@ export function MediaFrame({
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
-            className="text-[#BC6C25] mb-3"
+            className="text-[#A85200] mb-3"
             aria-hidden="true"
           >
             <path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 .7.2 1.4.5 2-2.3.5-4 2.5-4 5 0 2.8 2.2 5 5 5h6c2.8 0 5-2.2 5-5 0-2.5-1.7-4.5-4-5 .3-.6.5-1.3.5-2C16.5 4 14.5 2 12 2Z" />
@@ -43,7 +43,7 @@ export function MediaFrame({
           <span className="text-xs text-white/75 mt-1 max-w-xs">{alt}</span>
         </div>
         {caption && (
-          <figcaption className="text-xs text-[#1D2D44]/70 mt-2 italic">{caption}</figcaption>
+          <figcaption className="text-xs text-[#111111]/70 mt-2 italic">{caption}</figcaption>
         )}
       </figure>
     );
@@ -63,7 +63,7 @@ export function MediaFrame({
         className={className}
       />
       {caption && (
-        <figcaption className="text-xs text-[#1D2D44]/70 mt-2.5">{caption}</figcaption>
+        <figcaption className="text-xs text-[#111111]/70 mt-2.5">{caption}</figcaption>
       )}
     </figure>
   );

@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Données d'exécution du CMS (créées par le serveur)
+data/
