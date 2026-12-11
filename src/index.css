@@ -102,28 +102,6 @@
   padding-bottom: 0.06em;
 }
 
-/* Bande défilante */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Afficheur à palettes */
-@keyframes flap {
-  0% { transform: rotateX(90deg); opacity: 0.2; }
-  100% { transform: rotateX(0deg); opacity: 1; }
-}
-.flap-char {
-  animation: flap 120ms ease-out;
-  transform-origin: 50% 50%;
-}
-
 /* Curseur personnalisé : masquer le curseur natif uniquement quand il est actif */
 html.has-cursor,
 html.has-cursor * {
@@ -154,11 +132,6 @@ html.has-cursor * {
 }
 
 /* Masques SplitText : marge pour ne pas couper les accents des majuscules (É, È, À…) */
-.reveal-line-mask {
-  padding-top: 0.16em;
-  margin-top: -0.16em;
-  padding-bottom: 0.04em;
-}
 .line-mask {
   padding-top: 0.16em;
   margin-top: -0.16em;

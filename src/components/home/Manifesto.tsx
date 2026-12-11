@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CampaignMetrics, Locale } from '../../types/cms';
-import { MANIFESTO } from '../../content/site';
+import { AUDIO, MANIFESTO } from '../../content/site';
+import { useSpeech } from '../../hooks/useSpeech';
+import { ListenButton } from '../ui/ListenButton';
 import { COIC_IMAGES } from '../../lib/images';
 import { fill, tr } from '../../lib/format';
 import { getRoutePath } from '../../lib/routes';
@@ -39,6 +41,7 @@ export function Manifesto({ locale, metrics, animated, onNavigate }: ManifestoPr
   );
 
   const groupPath = getRoutePath('group', locale);
+  const voice = useSpeech(locale);
 
   return (
     <section ref={section} data-header="light" className="bg-[#F7F5F2] py-28 sm:py-40">
@@ -47,6 +50,17 @@ export function Manifesto({ locale, metrics, animated, onNavigate }: ManifestoPr
         <p ref={text} className="type-elegant mt-8 text-[8.5vw] sm:text-[5.2vw] lg:text-[4.4vw] leading-[1.08] text-[#0A0A0A]">
           {fill(MANIFESTO.text, locale, metrics)}
         </p>
+
+        {voice.available && (
+          <ListenButton
+            className="mt-10"
+            playing={voice.playing}
+            onPlay={() => voice.speak([fill(MANIFESTO.text, locale, metrics)])}
+            onStop={voice.stop}
+            label={tr(AUDIO.listen, locale)}
+            stopLabel={tr(AUDIO.stop, locale)}
+          />
+        )}
 
         <div className="mt-16 flex flex-wrap items-center gap-5">
           <img

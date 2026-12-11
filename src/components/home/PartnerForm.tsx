@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { Check, FileText, X } from 'lucide-react';
 import { JobOffer, Locale, SubmissionType, TenderItem } from '../../types/cms';
 import type { PartnerProfile } from '../../types/home';
-import { OFFERS, PARTNER } from '../../content/site';
+import { PARTNER } from '../../content/site';
 import { tr } from '../../lib/format';
 import { PillButton } from '../ui/PillButton';
 
@@ -117,7 +117,7 @@ export function PartnerForm({ locale, tenders, jobs, onSubmitted }: PartnerFormP
   const subjects = useMemo<string[]>(() => {
     switch (profile) {
       case 'export':
-        return OFFERS.items.filter((o) => o.market === 'export' || o.category === 'graine').map((o) => t(o.title));
+        return PARTNER.buyerSubjects.map(t);
       case 'supplier':
         return tenders.filter((x) => x.status === 'open').map((x) => `${x.reference} — ${locale === 'fr' ? x.titleFr : x.titleEn}`);
       case 'candidate':

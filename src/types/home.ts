@@ -62,55 +62,24 @@ export interface CottonStep {
   say: Bilingual;
 }
 
-export type OfferCategory = 'fibre' | 'graine' | 'services' | 'textile';
-export type OfferMarket = 'export' | 'local';
-export type OfferClient = 'mills' | 'industry' | 'growers' | 'retail';
+export type PictoIcon = 'fibre' | 'seed' | 'help' | 'cloth';
 
-export interface Offer {
-  id: string;
-  title: Bilingual;
-  category: OfferCategory;
-  market: OfferMarket;
-  client: OfferClient;
-  spec: Bilingual;
-  outlet: Bilingual;
-  page: PageKey;
-}
-
-export interface OfferCard {
-  id: string;
-  tag: Bilingual;
-  title: Bilingual;
-  spec: Bilingual;
-  points: Bilingual[];
-  code: string;
-  cta: Bilingual;
-}
-
-export interface ResearchProject {
-  id: string;
+/** Tuile illustrée : photo, icône, un mot, une phrase lue à voix haute. */
+export interface PictoItem {
+  icon: PictoIcon;
   image: PhotoKey;
-  domain: Bilingual;
-  title: Bilingual;
-  lead: Bilingual;
-  stat: Bilingual;
-  statLabel: Bilingual;
+  word: Bilingual;
+  say: Bilingual;
 }
 
-export interface DaySlide {
-  time: string;
-  image: PhotoKey;
-  title: Bilingual;
-  caption: Bilingual;
-}
+export type GrowerIcon = 'seed' | 'advisor' | 'money';
 
-export interface Testimonial {
-  id: string;
-  quote: Bilingual;
-  author: Bilingual;
-  role: Bilingual;
-  /** true = témoignage d'exemple, à remplacer par un vrai témoignage recueilli. */
-  sample: boolean;
+export interface GrowerPromise {
+  icon: GrowerIcon;
+  /** Chiffre ou mot affiché en très grand. */
+  big: Bilingual;
+  word: Bilingual;
+  say: Bilingual;
 }
 
 export type PartnerProfile = 'export' | 'supplier' | 'grower' | 'candidate' | 'press';
@@ -130,6 +99,7 @@ export interface SiteMapPoint {
 }
 
 export interface OfficeContact {
+  city: string;
   label: Bilingual;
   address: Bilingual;
   phone: string;

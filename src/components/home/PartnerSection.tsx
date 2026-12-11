@@ -1,122 +1,97 @@
-import { useMemo, useRef } from 'react';
+import { useState } from 'react';
+import { MessageCircle, PenLine, Phone, X } from 'lucide-react';
 import { JobOffer, Locale, TenderItem } from '../../types/cms';
-import { PARTNER } from '../../content/site';
-import { formatDate, tr } from '../../lib/format';
-import { useInView } from '../../hooks/useInView';
-import { SplitFlap } from '../ui/SplitFlap';
+import { AUDIO, CONTACT, PARTNER } from '../../content/site';
+import { tr } from '../../lib/format';
+import { useSpeech } from '../../hooks/useSpeech';
+import { ListenButton } from '../ui/ListenButton';
 import { PartnerForm } from './PartnerForm';
 
 export interface PartnerSectionProps {
   locale: Locale;
   tenders: TenderItem[];
   jobs: JobOffer[];
-  animated: boolean;
   onSubmitted: () => void;
 }
 
-type BoardStatus = 'open' | 'soon' | 'closed';
-
-interface BoardRow {
-  reference: string;
-  subject: string;
-  opens: string;
-  closes: string;
-  status: BoardStatus;
-}
-
-const STATUS_STYLE: Record<BoardStatus, string> = {
-  open: 'text-[#009E60]',
-  soon: 'text-[#F77F00]',
-  closed: 'text-white/40',
-};
-
-/** Devenir partenaire : tableau des opportunités (CMS) + formulaire en étapes. */
-export function PartnerSection({ locale, tenders, jobs, animated, onSubmitted }: PartnerSectionProps) {
-  const board = useRef<HTMLDivElement>(null);
-  const boardVisible = useInView(board, '0px');
-
-  const rows = useMemo<BoardRow[]>(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    const status = (s: 'open' | 'closed', published: string, deadline: string): BoardStatus =>
-      s === 'closed' || deadline < today ? 'closed' : published > today ? 'soon' : 'open';
-    const all: BoardRow[] = [
-      ...tenders.map((x) => ({
-        reference: x.reference,
-        subject: locale === 'fr' ? x.titleFr : x.titleEn,
-        opens: x.publishedAt,
-        closes: x.deadline,
-        status: status(x.status, x.publishedAt, x.deadline),
-      })),
-      ...jobs.map((x) => ({
-        reference: x.reference,
-        subject: locale === 'fr' ? x.titleFr : x.titleEn,
-        opens: x.publishedAt,
-        closes: x.deadline,
-        status: status(x.status, x.publishedAt, x.deadline),
-      })),
-    ];
-    const rank: Record<BoardStatus, number> = { open: 0, soon: 1, closed: 2 };
-    return all.sort((a, b) => rank[a.status] - rank[b.status] || a.closes.localeCompare(b.closes)).slice(0, 7);
-  }, [tenders, jobs, locale]);
-
-  const word = tr(PARTNER.bigWord, locale);
-  const cols = PARTNER.boardCols;
+/**
+ * Parlez-nous : d'abord appeler (gros boutons, un par ville), puis, pour ceux
+ * qui écrivent, le formulaire en étapes, replié par défaut.
+ */
+export function PartnerSection({ locale, tenders, jobs, onSubmitted }: PartnerSectionProps) {
+  const voice = useSpeech(locale);
+  const [writing, setWriting] = useState(false);
 
   return (
-    <section id="partenaire" data-header="dark" className="scroll-mt-24 bg-[#0A0A0A] py-24 text-white sm:py-36" aria-labelledby="partenaire-titre">
+    <section id="partenaire" data-header="dark" className="scroll-mt-24 bg-[#0A0A0A] py-20 text-white sm:py-28" aria-labelledby="partenaire-titre">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        {/* Mot géant + reflet */}
-        <div className="text-center">
-          <h2 id="partenaire-titre" className="type-impact text-[19vw] leading-[0.8] sm:text-[17vw]">
-            {word}
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="partenaire-titre" className="type-impact text-[16vw] sm:text-8xl lg:text-9xl leading-[0.85]">
+            {tr(PARTNER.title, locale)}
           </h2>
-          <p
-            aria-hidden="true"
-            className="type-impact -mt-[0.06em] text-[19vw] leading-[0.8] text-white/90 sm:text-[17vw] [transform:scaleY(-1)] [mask-image:linear-gradient(to_top,rgba(0,0,0,0.35),transparent_55%)] [-webkit-mask-image:linear-gradient(to_top,rgba(0,0,0,0.35),transparent_55%)]"
+          {voice.available && (
+            <ListenButton
+              dark
+              playing={voice.playing}
+              onPlay={() => voice.speak([tr(PARTNER.say, locale)])}
+              onStop={voice.stop}
+              label={tr(AUDIO.listen, locale)}
+              stopLabel={tr(AUDIO.stop, locale)}
+            />
+          )}
+        </div>
+
+        {/* Appeler : la voie la plus simple */}
+        <ul className="mt-12 grid gap-5 md:grid-cols-2">
+          {CONTACT.offices.map((o) => (
+            <li key={o.phone}>
+              <a
+                href={`tel:${o.phone.replace(/\s/g, '')}`}
+                className="flex items-center gap-5 rounded-3xl bg-[#009E60] p-5 text-[#0A0A0A] shadow-lg transition hover:bg-[#12b673] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-6"
+              >
+                <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-[#0A0A0A] text-white">
+                  <Phone size={36} aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="type-impact block text-4xl leading-none sm:text-5xl">{o.city}</span>
+                  <span className="mt-2 block text-xl font-bold tabular-nums sm:text-2xl">{o.phone}</span>
+                  <span className="sr-only">{tr(PARTNER.call, locale)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap gap-4">
+          {CONTACT.whatsapp && (
+            <a
+              href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`}
+              className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-4 text-lg font-semibold text-[#0A0A0A] hover:bg-[#F7F5F2]"
+            >
+              <MessageCircle size={24} aria-hidden />
+              {tr(CONTACT.whatsappLabel, locale)}
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => setWriting((w) => !w)}
+            aria-expanded={writing}
+            aria-controls="partenaire-formulaire"
+            className="inline-flex items-center gap-3 rounded-full border border-white/35 px-6 py-4 text-left text-lg font-semibold hover:border-white hover:bg-white hover:text-[#0A0A0A] cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            {word}
-          </p>
-          <p className="type-elegant mx-auto -mt-[8vw] max-w-3xl text-2xl text-white/80 sm:text-4xl">{tr(PARTNER.subtitle, locale)}</p>
+            {writing ? <X size={24} aria-hidden /> : <PenLine size={24} aria-hidden />}
+            <span>
+              <span className="block">{tr(writing ? PARTNER.closeForm : PARTNER.write, locale)}</span>
+              {!writing && <span className="block text-sm font-normal opacity-70">{tr(PARTNER.writeHint, locale)}</span>}
+            </span>
+          </button>
         </div>
 
-        {/* Tableau des opportunités */}
-        <div ref={board} className="mt-24">
-          <h3 className="type-label text-white/50">{tr(PARTNER.boardTitle, locale)}</h3>
-          <div className="mt-5 overflow-x-auto rounded-3xl bg-[#111] p-4 ring-1 ring-white/10 sm:p-6">
-            <table className="w-full min-w-[720px] border-separate border-spacing-y-2 text-left">
-              <thead>
-                <tr className="type-label text-white/45">
-                  <th scope="col" className="px-2 font-semibold">{tr(cols.reference, locale)}</th>
-                  <th scope="col" className="px-2 font-semibold">{tr(cols.subject, locale)}</th>
-                  <th scope="col" className="px-2 font-semibold">{tr(cols.opens, locale)}</th>
-                  <th scope="col" className="px-2 font-semibold">{tr(cols.closes, locale)}</th>
-                  <th scope="col" className="px-2 font-semibold">{tr(cols.status, locale)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.reference} className="align-middle">
-                    <td className="px-2">
-                      <SplitFlap text={r.reference} length={16} size="sm" animate={animated && boardVisible} />
-                    </td>
-                    <td className="max-w-[320px] truncate px-2 text-sm text-white/85" title={r.subject}>
-                      {r.subject}
-                    </td>
-                    <td className="px-2 font-mono text-xs text-white/60">{formatDate(r.opens, locale)}</td>
-                    <td className="px-2 font-mono text-xs text-white">{formatDate(r.closes, locale)}</td>
-                    <td className="px-2">
-                      <SplitFlap text={tr(PARTNER.status[r.status], locale)} length={8} size="sm" ink={STATUS_STYLE[r.status]} animate={animated && boardVisible} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {writing && (
+          <div id="partenaire-formulaire" className="mt-12">
+            <PartnerForm locale={locale} tenders={tenders} jobs={jobs} onSubmitted={onSubmitted} />
           </div>
-        </div>
-
-        <div className="mt-20">
-          <PartnerForm locale={locale} tenders={tenders} jobs={jobs} onSubmitted={onSubmitted} />
-        </div>
+        )}
       </div>
     </section>
   );

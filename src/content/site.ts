@@ -13,26 +13,26 @@
  */
 import type {
   Bilingual,
-  DaySlide,
+  GrowerPromise,
   CottonStep,
   HeroCaption,
   HeroCounter,
   HeroScene,
   NavLink,
-  Offer,
-  OfferCard,
-  OfferCategory,
-  OfferClient,
-  OfferMarket,
   OfficeContact,
   PartnerProfileOption,
-  ResearchProject,
+  PictoItem,
   SiteMapPoint,
   SocialLink,
-  Testimonial,
 } from '../types/home';
 
 const b = (fr: string, en: string): Bilingual => ({ fr, en });
+
+/** Bouton de lecture à voix haute, commun à toutes les sections. */
+export const AUDIO = {
+  listen: b('Écouter', 'Listen'),
+  stop: b('Arrêter', 'Stop'),
+};
 
 /* ───────────────────────── Identité ───────────────────────── */
 
@@ -178,8 +178,8 @@ export const HERO = {
 export const MANIFESTO = {
   kicker: b('Notre mission', 'Our mission'),
   text: b(
-    'Nous transformons le travail de {producers} familles productrices du Nord ivoirien en une fibre reconnue dans le monde, et en tissus fabriqués à Abidjan. Accompagner, égrener, classer, tisser : chaque étape reste ici, au service des femmes et des hommes de la filière.',
-    'We turn the work of {producers} farming families in northern Côte d’Ivoire into a fibre recognised worldwide, and into fabrics made in Abidjan. Support, gin, grade, weave: every step stays here, serving the women and men of the cotton chain.'
+    '{producers} familles du Nord cultivent le coton avec nous. Nous en faisons de la fibre et du tissu, ici, en Côte d’Ivoire.',
+    '{producers} families in the North grow cotton with us. We turn it into fibre and cloth, here in Côte d’Ivoire.'
   ),
   signatureName: 'M. Koffi N’Guessan',
   signatureRole: b('Président du Conseil d’Administration', 'Chairman of the Board'),
@@ -194,8 +194,6 @@ export const MANIFESTO = {
  */
 export const COTTON_PATH = {
   title: b('Le chemin du coton', 'The cotton journey'),
-  listenAll: b('Écouter', 'Listen'),
-  stop: b('Arrêter', 'Stop'),
   intro: b(
     'Le chemin du coton, en cinq étapes.',
     'The cotton journey, in five steps.'
@@ -235,178 +233,77 @@ export const COTTON_PATH = {
 };
 
 
-/* ───────────────────────── 6. Produits & services ───────────────────────── */
+/* ───────────────────────── 4. Ce que nous faisons ───────────────────────── */
 
+/** Les produits en images : une photo, une icône, un mot, une phrase lue à voix haute. */
 export const OFFERS = {
-  title: b('Trouvez votre filière.', 'Find your line.'),
-  intro: b(
-    'Fibre, graine, services aux producteurs et textile : ce que COIC SA produit et propose, pour qui, et sur quel marché.',
-    'Lint, seed, grower services and textiles: what COIC SA produces and offers, for whom, and in which market.'
-  ),
-  filterAll: b('Tout', 'All'),
-  filterGroups: {
-    category: b('Catégorie', 'Category'),
-    market: b('Marché', 'Market'),
-    client: b('Pour qui', 'For whom'),
-  },
-  categories: {
-    fibre: b('Fibre', 'Lint'),
-    graine: b('Graine', 'Seed'),
-    services: b('Services producteurs', 'Grower services'),
-    textile: b('Textile', 'Textile'),
-  } satisfies Record<OfferCategory, Bilingual>,
-  markets: {
-    export: b('Export', 'Export'),
-    local: b('Marché local', 'Local market'),
-  } satisfies Record<OfferMarket, Bilingual>,
-  clients: {
-    mills: b('Filatures & négociants', 'Mills & merchants'),
-    industry: b('Industriels locaux', 'Local industry'),
-    growers: b('Producteurs', 'Growers'),
-    retail: b('Distributeurs', 'Distributors'),
-  } satisfies Record<OfferClient, Bilingual>,
-  empty: b('Aucune offre ne correspond à ces filtres.', 'No offer matches these filters.'),
+  title: b('Ce que nous faisons', 'What we make'),
+  intro: b('Ce que COIC fait avec le coton.', 'What COIC makes from cotton.'),
+  more: b('Espace professionnels', 'Business area'),
   items: [
-    { id: 'lint-export', title: b('Fibre de coton égrenée', 'Ginned cotton lint'), category: 'fibre', market: 'export', client: 'mills', spec: b('Balles de 227 kg · classement HVI', '227 kg bales · HVI graded'), outlet: b('Filatures d’Asie et d’Europe', 'Spinning mills in Asia and Europe'), page: 'pro' },
-    { id: 'lint-local', title: b('Fibre pour la transformation locale', 'Lint for local processing'), category: 'fibre', market: 'local', client: 'industry', spec: b('Approvisionnement sécurisé', 'Secured supply'), outlet: b('Industrie textile ivoirienne', 'Ivorian textile industry'), page: 'textile' },
-    { id: 'hvi', title: b('Certificats de classement HVI', 'HVI classing certificates'), category: 'fibre', market: 'export', client: 'mills', spec: b('Micronaire 3,8 – 4,4', 'Micronaire 3.8 – 4.4'), outlet: b('Négociants internationaux', 'International merchants'), page: 'valueChain' },
-    { id: 'seed', title: b('Graine de coton', 'Cottonseed'), category: 'graine', market: 'local', client: 'industry', spec: b('Co-produit de l’égrenage', 'Ginning co-product'), outlet: b('Huileries & alimentation animale', 'Oil mills & animal feed'), page: 'valueChain' },
-    { id: 'certified-seed', title: b('Semences délintées certifiées', 'Certified delinted seed'), category: 'services', market: 'local', client: 'growers', spec: b('Traitées, prêtes à semer', 'Treated, ready to sow'), outlet: b('Coopératives partenaires', 'Partner cooperatives'), page: 'rse' },
-    { id: 'inputs', title: b('Préfinancement d’intrants', 'Input pre-financing'), category: 'services', market: 'local', client: 'growers', spec: b('Sans majoration', 'No markup'), outlet: b('Producteurs du Poro, Tchologo, Bagoué', 'Growers in Poro, Tchologo, Bagoué'), page: 'rse' },
-    { id: 'advice', title: b('Encadrement agronomique', 'Agronomic support'), category: 'services', market: 'local', client: 'growers', spec: b('165 conseillers de terrain', '165 field advisors'), outlet: b('Itinéraires techniques durables', 'Sustainable practices'), page: 'rse' },
-    { id: 'wax', title: b('Tissus wax Uniwax', 'Uniwax wax prints'), category: 'textile', market: 'local', client: 'retail', spec: b('Coton ivoirien tracé', 'Traced Ivorian cotton'), outlet: b('Distributeurs CEDEAO', 'ECOWAS distributors'), page: 'textile' },
-  ] satisfies Offer[],
-  cards: [
     {
-      id: 'card-lint',
-      tag: b('Export', 'Export'),
-      title: b('Fibre', 'Lint'),
-      spec: b('Balles de 227 kg · HVI', '227 kg bales · HVI'),
-      points: [b('Longueur 1-1/8" à 1-5/32"', 'Staple 1-1/8" to 1-5/32"'), b('Traçabilité usine par usine', 'Plant-by-plant traceability'), b('Embarquement Abidjan / San-Pédro', 'Shipped from Abidjan / San-Pédro')],
-      code: 'COIC-FIB-227',
-      cta: b('Demander une cotation', 'Request a quote'),
-    },
-    {
-      id: 'card-seed',
-      tag: b('Marché local', 'Local market'),
-      title: b('Graine', 'Seed'),
-      spec: b('Co-produit de l’égrenage', 'Ginning co-product'),
-      points: [b('Huileries & tourteaux', 'Oil mills & cake'), b('Livraison depuis les 4 usines', 'Delivered from all 4 gins'), b('Contrats de campagne', 'Seasonal contracts')],
-      code: 'COIC-GRN-001',
-      cta: b('Nous contacter', 'Contact us'),
-    },
-    {
-      id: 'card-growers',
-      tag: b('Producteurs', 'Growers'),
-      title: b('Réseau', 'Network'),
-      spec: b('Intrants · conseil · achat', 'Inputs · advice · purchase'),
-      points: [b('Semences certifiées', 'Certified seed'), b('Préfinancement sans majoration', 'Zero-markup pre-financing'), b('Achat garanti de la récolte', 'Guaranteed crop purchase')],
-      code: 'COIC-PRD-NORD',
-      cta: b('Rejoindre le réseau', 'Join the network'),
-    },
-  ] satisfies OfferCard[],
-};
-
-/* ───────────────────────── 7. Agronomie & qualité ───────────────────────── */
-
-export const RESEARCH = {
-  kicker: b('Agronomie, qualité & innovation', 'Agronomy, quality & innovation'),
-  title: b('La science qui répond à nos champs.', 'Science that answers our fields.'),
-  leadLabel: b('Pilotage', 'Led by'),
-  projects: [
-    {
-      id: 'hvi-lab',
+      icon: 'fibre',
       image: 'fiber',
-      domain: b('Qualité fibre', 'Lint quality'),
-      title: b('Laboratoire central de classement HVI', 'Central HVI classing laboratory'),
-      lead: b('Direction Commerciale & Export', 'Commercial & Export Directorate'),
-      stat: b('91 %', '91%'),
-      statLabel: b('de la production en grades supérieurs', 'of output in premium grades'),
+      word: b('La fibre', 'Fibre'),
+      say: b('La fibre de coton. Elle est vendue aux usines de fil, ici et dans le monde.', 'Cotton fibre. It is sold to spinning mills, here and around the world.'),
     },
     {
-      id: 'agroeco',
+      icon: 'seed',
       image: 'agronomy',
-      domain: b('Agro-écologie', 'Agro-ecology'),
-      title: b('Programme Agro-Écologie 2026', '2026 Agro-Ecology Programme'),
-      lead: b('Direction Agronomique & Développement Durable', 'Agronomy & Sustainability Directorate'),
-      stat: b('45 000 ha', '45,000 ha'),
-      statLabel: b('sous itinéraire technique durable', 'under sustainable practices'),
+      word: b('Les graines', 'Seeds'),
+      say: b('Les graines. Elles servent à faire de l’huile, à nourrir les animaux, et à semer.', 'Seeds. They are used for oil, for animal feed, and for sowing.'),
     },
     {
-      id: 'ipm',
+      icon: 'help',
       image: 'hero',
-      domain: b('Protection des cultures', 'Crop protection'),
-      title: b('Lutte biologique intégrée contre les jassides', 'Integrated pest management against jassids'),
-      lead: b('165 conseillers agricoles', '165 field advisors'),
-      stat: b('{producers}', '{producers}'),
-      statLabel: b('producteurs formés', 'growers trained'),
+      word: b('L’aide aux paysans', 'Help for farmers'),
+      say: b('L’aide aux paysans. Des semences, de l’engrais et des conseils dans les champs.', 'Help for farmers. Seeds, fertiliser and advice in the fields.'),
     },
     {
-      id: 'ginning-tech',
-      image: 'ginning',
-      domain: b('Procédés industriels', 'Industrial processes'),
-      title: b('Modernisation des lignes d’égrenage', 'Ginning line upgrade'),
-      lead: b('Direction Industrielle', 'Industrial Directorate'),
-      stat: b('{outturn}', '{outturn}'),
-      statLabel: b('de rendement moyen à l’égrenage', 'average ginning outturn'),
+      icon: 'cloth',
+      image: 'uniwax',
+      word: b('Le pagne', 'Wax cloth'),
+      say: b('Le pagne. Notre coton devient du tissu wax, fabriqué à Abidjan.', 'Wax cloth. Our cotton becomes wax print fabric, made in Abidjan.'),
     },
-  ] satisfies ResearchProject[],
-  partnersLabel: b('Ils travaillent avec la filière', 'Working with the cotton chain'),
-  partners: ['Intercoton', 'APROCOT-CI', 'Uniwax', 'Port Autonome d’Abidjan', 'Port de San-Pédro', 'Coopératives du Poro', 'Coopératives du Tchologo', 'Coopératives de la Bagoué'],
+  ] satisfies PictoItem[],
 };
 
-/* ───────────────────────── 8. Une journée de campagne ───────────────────────── */
+/* ───────────────────────── 5. Pour les paysans ───────────────────────── */
 
-export const DAY = {
-  title: b('Une journée de campagne.', 'A day in the season.'),
-  intro: b('Du champ au tissu, en quelques heures de route.', 'From field to fabric, a few hours’ drive apart.'),
-  slides: [
-    { time: '05 h 30', image: 'hero', title: b('Cueillette', 'Picking'), caption: b('Les capsules s’ouvrent : la récolte se fait à la main, à la fraîche.', 'Bolls open: picking is done by hand, in the cool of dawn.') },
-    { time: '08 h 00', image: 'agronomy', title: b('Conseil au champ', 'Field advice'), caption: b('Le conseiller agricole passe dans les parcelles de la coopérative.', 'The field advisor walks the cooperative’s plots.') },
-    { time: '11 h 00', image: 'ginning', title: b('Arrivée à l’usine', 'Arrival at the gin'), caption: b('Les camions déchargent le coton-graine sur l’aire de réception.', 'Trucks unload seed cotton at the intake yard.') },
-    { time: '14 h 00', image: 'fiber', title: b('Classement', 'Classing'), caption: b('Au laboratoire, les échantillons passent sur la chaîne HVI.', 'In the lab, samples run through the HVI line.') },
-    { time: '18 h 00', image: 'ginning', title: b('Pressage', 'Pressing'), caption: b('Les balles de 227 kg sortent de la presse, prêtes pour la route.', '227 kg bales leave the press, ready for the road.') },
-    { time: 'J + 1', image: 'uniwax', title: b('À Abidjan', 'In Abidjan'), caption: b('La fibre ivoirienne devient wax sur les lignes d’Uniwax.', 'Ivorian lint becomes wax print on Uniwax lines.') },
-  ] satisfies DaySlide[],
-  testimonialsTitle: b('Ils font la filière', 'The people behind it'),
-  sampleBadge: b('Exemple — à remplacer', 'Sample — to replace'),
-  testimonials: [
+/** Trois promesses concrètes aux producteurs, en gros chiffres et pictogrammes. */
+export const GROWERS = {
+  title: b('Paysan, COIC est avec vous', 'Farmers, COIC stands with you'),
+  intro: b('Paysan, voici ce que COIC fait pour vous.', 'Farmers, here is what COIC does for you.'),
+  promises: [
     {
-      id: 't1',
-      quote: b('Avec les semences certifiées et le conseil au champ, ma parcelle produit plus, et je sais que ma récolte sera achetée.', 'With certified seed and field advice, my plot yields more, and I know my crop will be bought.'),
-      author: b('Productrice', 'Grower'),
-      role: b('Coopérative du Poro', 'Poro cooperative'),
-      sample: true,
+      icon: 'seed',
+      big: b('Semences', 'Seeds'),
+      word: b('Graines et engrais avancés avant la saison', 'Seeds and fertiliser advanced before the season'),
+      say: b('Un. COIC vous avance de bonnes graines et l’engrais avant la saison.', 'One. COIC advances you good seeds and fertiliser before the season.'),
     },
     {
-      id: 't2',
-      quote: b('Mon rôle, c’est d’être dans les champs avec les producteurs, du semis à la récolte.', 'My job is to be in the fields with growers, from sowing to harvest.'),
-      author: b('Conseiller agricole', 'Field advisor'),
-      role: b('Zone de Dikodougou', 'Dikodougou area'),
-      sample: true,
+      icon: 'advisor',
+      big: b('165', '165'),
+      word: b('Conseillers dans les champs', 'Advisors in the fields'),
+      say: b('Deux. Cent soixante-cinq conseillers viennent vous aider dans vos champs.', 'Two. One hundred and sixty-five advisors come to help you in your fields.'),
     },
     {
-      id: 't3',
-      quote: b('La régularité du classement HVI nous permet de planifier nos achats sur toute l’année.', 'Consistent HVI grading lets us plan purchases all year round.'),
-      author: b('Acheteur', 'Buyer'),
-      role: b('Filature partenaire', 'Partner spinning mill'),
-      sample: true,
+      icon: 'money',
+      big: b('Achat', 'Purchase'),
+      word: b('Votre coton est acheté', 'Your cotton is bought'),
+      say: b('Trois. Toute votre récolte de coton est achetée.', 'Three. Your whole cotton harvest is bought.'),
     },
-  ] satisfies Testimonial[],
+  ] satisfies GrowerPromise[],
+  call: b('Appeler COIC', 'Call COIC'),
+  /** Numéro affiché pour les producteurs (siège de Korhogo). */
+  phone: '+225 27 36 86 00 00',
 };
 
 /* ───────────────────────── 9. Actualités & agenda ───────────────────────── */
 
 export const NEWS_SECTION = {
-  kicker: b('Actualités', 'News'),
-  title: b('La filière en mouvement.', 'The cotton chain in motion.'),
-  viewAll: b('Toutes les actualités', 'All news'),
-  read: b('Lire', 'Read'),
-  agendaTitle: b('Prochaines échéances', 'Upcoming deadlines'),
-  agendaEmpty: b('Aucune échéance à venir.', 'No upcoming deadline.'),
-  addToCalendar: b('Ajouter à mon agenda', 'Add to calendar'),
-  tenderPrefix: b('Clôture appel d’offres', 'Tender closes'),
-  jobPrefix: b('Clôture recrutement', 'Hiring closes'),
+  title: b('Les nouvelles', 'News'),
+  viewAll: b('Toutes les nouvelles', 'All news'),
   categories: {
     institutional: b('Institutionnel', 'Corporate'),
     industrial: b('Industriel', 'Industrial'),
@@ -418,21 +315,15 @@ export const NEWS_SECTION = {
 /* ───────────────────────── 10. Devenir partenaire ───────────────────────── */
 
 export const PARTNER = {
-  bigWord: b('Partenaire', 'Partner'),
-  subtitle: b('Dix minutes pour nous écrire. Une réponse de la bonne direction.', 'Ten minutes to reach us. An answer from the right team.'),
-  boardTitle: b('Tableau des opportunités', 'Opportunities board'),
-  boardCols: {
-    reference: b('Référence', 'Reference'),
-    subject: b('Objet', 'Subject'),
-    opens: b('Publication', 'Published'),
-    closes: b('Date limite', 'Deadline'),
-    status: b('Statut', 'Status'),
-  },
-  status: {
-    open: b('Ouvert', 'Open'),
-    soon: b('Bientôt', 'Soon'),
-    closed: b('Clos', 'Closed'),
-  },
+  title: b('Parlez-nous', 'Talk to us'),
+  say: b(
+    'Pour parler à COIC, appuyez sur le bouton vert : vous appelez directement. Les entreprises peuvent aussi écrire un message.',
+    'To talk to COIC, press the green button: you call us directly. Businesses can also write a message.'
+  ),
+  call: b('Appeler', 'Call'),
+  write: b('Écrire un message', 'Write a message'),
+  writeHint: b('Entreprises, fournisseurs, candidats, presse', 'Businesses, suppliers, job seekers, press'),
+  closeForm: b('Fermer', 'Close'),
   form: {
     stepsLabel: b('Étapes du formulaire', 'Form steps'),
     steps: [b('Profil', 'Profile'), b('Objet', 'Subject'), b('Coordonnées', 'Details'), b('Pièces', 'Files'), b('Récapitulatif', 'Summary')],
@@ -473,6 +364,7 @@ export const PARTNER = {
     { id: 'candidate', label: b('Candidat', 'Job seeker'), hint: b('Offres d’emploi', 'Job offers') },
     { id: 'press', label: b('Presse & institutions', 'Press & institutions'), hint: b('Information, partenariat', 'Information, partnership') },
   ] satisfies PartnerProfileOption[],
+  buyerSubjects: [b('Fibre de coton égrenée', 'Ginned cotton lint'), b('Certificats de classement HVI', 'HVI classing certificates'), b('Graine de coton', 'Cottonseed')],
   growerSubjects: [b('Adhésion d’une coopérative', 'Cooperative membership'), b('Semences & intrants', 'Seed & inputs'), b('Encadrement agronomique', 'Agronomic support')],
   pressSubjects: [b('Demande presse', 'Press enquiry'), b('Partenariat institutionnel', 'Institutional partnership'), b('Documents officiels', 'Official documents')],
 };
@@ -481,9 +373,13 @@ export const PARTNER = {
 
 export const CONTACT = {
   title: b('Venez nous voir.', 'Come and see us.'),
+  say: b(
+    'Nos bureaux sont à Korhogo et à Abidjan. Nos usines sont dans le Nord, à Korhogo, M’Bengué, Kong et Dikodougou.',
+    'Our offices are in Korhogo and Abidjan. Our plants are in the North: Korhogo, M’Bengué, Kong and Dikodougou.'
+  ),
   offices: [
-    { label: b('Siège industriel — Korhogo', 'Industrial HQ — Korhogo'), address: b('Zone Industrielle, BP 421 Korhogo, Région du Poro', 'Industrial Zone, PO Box 421 Korhogo, Poro Region'), phone: '+225 27 36 86 00 00' },
-    { label: b('Direction générale — Abidjan', 'Head office — Abidjan'), address: b('Plateau, Avenue Franchet d’Esperey, 01 BP 3180 Abidjan 01', 'Plateau, Avenue Franchet d’Esperey, 01 PO Box 3180 Abidjan 01'), phone: '+225 27 20 21 00 00' },
+    { city: 'Korhogo', label: b('Siège industriel — Korhogo', 'Industrial HQ — Korhogo'), address: b('Zone Industrielle, BP 421 Korhogo, Région du Poro', 'Industrial Zone, PO Box 421 Korhogo, Poro Region'), phone: '+225 27 36 86 00 00' },
+    { city: 'Abidjan', label: b('Direction générale — Abidjan', 'Head office — Abidjan'), address: b('Plateau, Avenue Franchet d’Esperey, 01 BP 3180 Abidjan 01', 'Plateau, Avenue Franchet d’Esperey, 01 PO Box 3180 Abidjan 01'), phone: '+225 27 20 21 00 00' },
   ] satisfies OfficeContact[],
   emails: [
     { label: b('Export B2B', 'B2B export'), value: 'export@coic-sa.ci' },
