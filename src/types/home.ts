@@ -5,7 +5,6 @@ import type { PageKey } from '../lib/routes';
 /** Texte bilingue : chaque chaîne existe en FR et en EN. */
 export type Bilingual = Record<Locale, string>;
 
-export type Vec3 = [number, number, number];
 
 export type PhotoKey = Exclude<ImageKey, 'none'>;
 
@@ -52,39 +51,15 @@ export interface HeroCounter {
   label: Bilingual;
 }
 
-export interface Hotspot {
-  id: string;
-  position: Vec3;
-  label: Bilingual;
-  stat?: Bilingual;
-}
+export type CottonIcon = 'field' | 'truck' | 'factory' | 'bale' | 'cloth';
 
-export interface SiteZone {
-  id: string;
-  num: string;
-  title: Bilingual;
-  description: Bilingual;
-  target: Vec3;
-  zoom: number;
+export interface CottonStep {
+  icon: CottonIcon;
   image: PhotoKey;
-  page: PageKey;
-  hotspots: Hotspot[];
-}
-
-export interface GinneryStage {
-  num: string;
-  title: Bilingual;
-  detail: Bilingual;
-}
-
-export interface ExportMarket {
-  code: string;
-  city: Bilingual;
-  country: Bilingual;
-  coords: { lat: number; lng: number };
-  product: Bilingual;
-  port: Bilingual;
-  transit: Bilingual;
+  /** Un ou deux mots, affichés en très grand. */
+  word: Bilingual;
+  /** Phrase courte lue à voix haute. */
+  say: Bilingual;
 }
 
 export type OfferCategory = 'fibre' | 'graine' | 'services' | 'textile';

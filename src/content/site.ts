@@ -14,8 +14,7 @@
 import type {
   Bilingual,
   DaySlide,
-  ExportMarket,
-  GinneryStage,
+  CottonStep,
   HeroCaption,
   HeroCounter,
   HeroScene,
@@ -29,7 +28,6 @@ import type {
   PartnerProfileOption,
   ResearchProject,
   SiteMapPoint,
-  SiteZone,
   SocialLink,
   Testimonial,
 } from '../types/home';
@@ -188,179 +186,54 @@ export const MANIFESTO = {
   signatureLink: b('Lire le mot du Président', 'Read the Chairman’s message'),
 };
 
-/* ───────────────────────── 3. Dispositif industriel (carte 3D) ───────────────────────── */
+/* ───────────────────────── 3. Le chemin du coton (public non lettré) ───────────────────────── */
 
-export const INDUSTRIAL = {
-  kicker: b('Le dispositif', 'Our footprint'),
-  title: b('Du bassin cotonnier au port.', 'From cotton belt to port.'),
-  discover: b('Découvrir', 'Discover'),
-  tour: b('Visite virtuelle 360°', '360° virtual tour'),
-  tourSoon: b('Bientôt disponible', 'Coming soon'),
-  hotspotHint: b('Cliquez sur les + pour les chiffres clés', 'Click the + for key figures'),
-  zones: [
+/**
+ * Section pensée pour un public qui lit peu : une photo, une icône, un ou deux mots
+ * par étape, et une phrase courte lue à voix haute (bouton « Écouter »).
+ */
+export const COTTON_PATH = {
+  title: b('Le chemin du coton', 'The cotton journey'),
+  listenAll: b('Écouter', 'Listen'),
+  stop: b('Arrêter', 'Stop'),
+  intro: b(
+    'Le chemin du coton, en cinq étapes.',
+    'The cotton journey, in five steps.'
+  ),
+  steps: [
     {
-      id: 'hq',
-      num: '01',
-      title: b('Siège & direction des opérations Nord', 'Northern operations HQ'),
-      description: b(
-        'À Korhogo, la direction des opérations pilote la campagne : planification de la collecte, encadrement agronomique et coordination des quatre usines.',
-        'In Korhogo, the operations directorate runs the season: collection planning, agronomic support and coordination of the four gins.'
-      ),
-      target: [0, 0, 0],
-      zoom: 1,
-      image: 'chairman',
-      page: 'group',
-      hotspots: [
-        { id: 'hq-1', position: [0, 3.2, 0], label: b('Zone industrielle de Korhogo', 'Korhogo industrial zone'), stat: b('Région du Poro', 'Poro region') },
-      ],
-    },
-    {
-      id: 'fields',
-      num: '02',
-      title: b('Bassins cotonniers & coopératives', 'Cotton belt & cooperatives'),
-      description: b(
-        'Poro, Tchologo, Bagoué : des milliers d’exploitations familiales cultivent le coton en rotation avec les vivriers, suivies par nos conseillers de terrain.',
-        'Poro, Tchologo, Bagoué: thousands of family farms grow cotton in rotation with food crops, supported by our field advisors.'
-      ),
-      target: [-15, 0, -9],
-      zoom: 0.85,
-      image: 'hero',
-      page: 'rse',
-      hotspots: [
-        { id: 'f-1', position: [-15, 1.6, -9], label: b('Producteurs partenaires', 'Partner growers'), stat: b('{producers}', '{producers}') },
-        { id: 'f-2', position: [-19, 1.6, -6], label: b('Rendement moyen', 'Average yield'), stat: b('{yield} kg/ha', '{yield} kg/ha') },
-      ],
-    },
-    {
-      id: 'inputs',
-      num: '03',
-      title: b('Magasin central d’intrants', 'Central input warehouse'),
-      description: b(
-        'Semences délintées certifiées, engrais et produits de protection sont préfinancés et livrés aux coopératives avant les semis, sans majoration.',
-        'Certified delinted seed, fertiliser and crop protection are pre-financed and delivered to cooperatives before sowing, at no markup.'
-      ),
-      target: [-11, 0, 7],
-      zoom: 1.1,
+      icon: 'field',
       image: 'agronomy',
-      page: 'rse',
-      hotspots: [
-        { id: 'i-1', position: [-11, 2.6, 7], label: b('Préfinancement des intrants', 'Input pre-financing'), stat: b('0 % de majoration', '0% markup') },
-      ],
+      word: b('Le champ', 'The field'),
+      say: b('Un. Le paysan cultive le coton dans son champ. COIC l’aide avec les semences et les conseils.', 'One. The farmer grows cotton in the field. COIC helps with seeds and advice.'),
     },
     {
-      id: 'gins',
-      num: '04',
-      title: b('Usines d’égrenage', 'Ginning plants'),
-      description: b(
-        'Korhogo, Dikodougou, M’Bengué et Kong : {plants} usines reçoivent le coton-graine, séparent la fibre de la graine et pressent les balles.',
-        'Korhogo, Dikodougou, M’Bengué and Kong: {plants} plants receive seed cotton, separate lint from seed and press the bales.'
-      ),
-      target: [5, 0, -11],
-      zoom: 0.95,
+      icon: 'truck',
+      image: 'hero',
+      word: b('La récolte', 'The harvest'),
+      say: b('Deux. Le coton récolté est pesé et payé, puis transporté à l’usine.', 'Two. The harvested cotton is weighed, paid for, and carried to the plant.'),
+    },
+    {
+      icon: 'factory',
       image: 'ginning',
-      page: 'valueChain',
-      hotspots: [
-        { id: 'g-1', position: [5, 4.4, -11], label: b('Coton-graine traité', 'Seed cotton processed'), stat: b('{tons} t', '{tons} t') },
-        { id: 'g-2', position: [8.5, 2.5, -9], label: b('Rendement à l’égrenage', 'Ginning outturn'), stat: b('{outturn}', '{outturn}') },
-      ],
+      word: b('L’usine', 'The plant'),
+      say: b('Trois. À l’usine, les machines séparent la fibre et la graine.', 'Three. At the plant, machines separate the fibre from the seed.'),
     },
     {
-      id: 'lab',
-      num: '05',
-      title: b('Laboratoire central de classement HVI', 'Central HVI classing lab'),
-      description: b(
-        'Chaque balle est échantillonnée et mesurée : longueur, micronaire, ténacité, couleur. Une fibre traçable, aux standards des filatures internationales.',
-        'Every bale is sampled and measured: length, micronaire, strength, colour. Traceable lint meeting international spinning standards.'
-      ),
-      target: [12, 0, -1],
-      zoom: 1.25,
+      icon: 'bale',
       image: 'fiber',
-      page: 'valueChain',
-      hotspots: [
-        { id: 'l-1', position: [12, 2.4, -1], label: b('Ténacité moyenne', 'Average strength'), stat: b('30,2 g/tex', '30.2 g/tex') },
-      ],
+      word: b('La balle', 'The bale'),
+      say: b('Quatre. La fibre est pressée en grosses balles et contrôlée.', 'Four. The fibre is pressed into big bales and checked.'),
     },
     {
-      id: 'logistics',
-      num: '06',
-      title: b('Parc à balles & logistique', 'Bale yard & logistics'),
-      description: b(
-        'Les balles de 227 kg sont stockées puis acheminées vers les ports. Plus de 280 camions et {tracks} km de pistes rurales réhabilitées.',
-        '227 kg bales are stored, then hauled to the ports. Over 280 trucks and {tracks} km of rehabilitated rural roads.'
-      ),
-      target: [5, 0, 10],
-      zoom: 1,
-      image: 'ginning',
-      page: 'valueChain',
-      hotspots: [
-        { id: 'lo-1', position: [5, 2, 10], label: b('Pistes rurales réhabilitées', 'Rural roads rehabilitated'), stat: b('{tracks} km', '{tracks} km') },
-      ],
-    },
-    {
-      id: 'port',
-      num: '07',
-      title: b('Corridor export & pôle textile', 'Export corridor & textile'),
-      description: b(
-        'Embarquement aux ports d’Abidjan et de San-Pédro, et transformation locale chez Uniwax, dont COIC SA détient {uniwax} du capital.',
-        'Shipping from the ports of Abidjan and San-Pédro, and local processing at Uniwax, in which COIC SA holds {uniwax}.'
-      ),
-      target: [19, 0, 13],
-      zoom: 0.9,
+      icon: 'cloth',
       image: 'uniwax',
-      page: 'textile',
-      hotspots: [
-        { id: 'p-1', position: [19, 3, 13], label: b('Fibre exportée', 'Lint exported'), stat: b('{export}', '{export}') },
-        { id: 'p-2', position: [15, 2.2, 16], label: b('Participation Uniwax', 'Uniwax stake'), stat: b('{uniwax}', '{uniwax}') },
-      ],
+      word: b('Le tissu', 'The cloth'),
+      say: b('Cinq. Le coton devient du tissu, ici et partout dans le monde.', 'Five. The cotton becomes cloth, here and all over the world.'),
     },
-  ] satisfies SiteZone[],
+  ] satisfies CottonStep[],
 };
 
-/* ───────────────────────── 4. L'usine en coupe ───────────────────────── */
-
-export const GINNERY = {
-  kicker: b('L’usine d’égrenage', 'The ginning plant'),
-  wordTop: b('De la graine', 'From seed'),
-  wordBottom: b('à la balle.', 'to bale.'),
-  title: b('6 étapes, machine par machine.', '6 stages, machine by machine.'),
-  stages: [
-    { num: '01', title: b('Réception & pesée', 'Intake & weighing'), detail: b('Le coton-graine arrive des coopératives, il est pesé et échantillonné.', 'Seed cotton arrives from cooperatives, is weighed and sampled.') },
-    { num: '02', title: b('Séchage & nettoyage', 'Drying & cleaning'), detail: b('Régulation de l’humidité et extraction des impuretés.', 'Moisture conditioning and trash extraction.') },
-    { num: '03', title: b('Égrenage à scies', 'Saw ginning'), detail: b('Les égreneuses séparent la fibre de la graine.', 'Gin stands separate lint from seed.') },
-    { num: '04', title: b('Nettoyage de la fibre', 'Lint cleaning'), detail: b('La fibre passe dans les nettoyeurs pour gagner en grade.', 'Lint cleaners lift the grade.') },
-    { num: '05', title: b('Pressage des balles', 'Bale pressing'), detail: b('Presse hydraulique : balles cerclées de 227 kg.', 'Hydraulic press: strapped 227 kg bales.') },
-    { num: '06', title: b('Classement HVI', 'HVI classing'), detail: b('Mesure instrumentale de chaque balle avant expédition.', 'Instrument testing of every bale before shipping.') },
-  ] satisfies GinneryStage[],
-};
-
-/* ───────────────────────── 5. International ───────────────────────── */
-
-export const INTERNATIONAL = {
-  lead: b('Exporter partout', 'Shipping worldwide'),
-  origin: { code: 'ABJ', city: b('Abidjan', 'Abidjan'), coords: { lat: 5.32, lng: -4.03 } },
-  stats: [
-    { value: b('{export}', '{export}'), label: b('de la fibre exportée', 'of lint exported') },
-    { value: b('02', '02'), label: b('ports d’embarquement', 'shipping ports') },
-    { value: b('227 kg', '227 kg'), label: b('par balle cerclée', 'per strapped bale') },
-  ],
-  pass: {
-    title: b('Carte d’embarquement fibre', 'Lint boarding pass'),
-    product: b('Produit', 'Product'),
-    port: b('Port', 'Port'),
-    transit: b('Transit indicatif', 'Indicative transit'),
-    cta: b('Demander une cotation', 'Request a quote'),
-  },
-  bigWord: b('Monde', 'World'),
-  /** ⚠ Destinations et délais indicatifs : à valider avec la Direction Commerciale & Export. */
-  markets: [
-    { code: 'DAC', city: b('Dacca', 'Dhaka'), country: b('Bangladesh', 'Bangladesh'), coords: { lat: 23.81, lng: 90.41 }, product: b('Fibre — grades supérieurs', 'Lint — premium grades'), port: b('Abidjan', 'Abidjan'), transit: b('≈ 35 jours', '≈ 35 days') },
-    { code: 'SGN', city: b('Hô Chi Minh-Ville', 'Ho Chi Minh City'), country: b('Viêt Nam', 'Vietnam'), coords: { lat: 10.82, lng: 106.63 }, product: b('Fibre — 1-1/8"', 'Lint — 1-1/8"'), port: b('Abidjan', 'Abidjan'), transit: b('≈ 40 jours', '≈ 40 days') },
-    { code: 'SHA', city: b('Shanghai', 'Shanghai'), country: b('Chine', 'China'), coords: { lat: 31.23, lng: 121.47 }, product: b('Fibre — 1-5/32"', 'Lint — 1-5/32"'), port: b('San-Pédro', 'San-Pédro'), transit: b('≈ 45 jours', '≈ 45 days') },
-    { code: 'KHI', city: b('Karachi', 'Karachi'), country: b('Pakistan', 'Pakistan'), coords: { lat: 24.86, lng: 67.0 }, product: b('Fibre — grades standard', 'Lint — standard grades'), port: b('Abidjan', 'Abidjan'), transit: b('≈ 30 jours', '≈ 30 days') },
-    { code: 'IST', city: b('Istanbul', 'Istanbul'), country: b('Turquie', 'Türkiye'), coords: { lat: 41.01, lng: 28.98 }, product: b('Fibre — grades supérieurs', 'Lint — premium grades'), port: b('San-Pédro', 'San-Pédro'), transit: b('≈ 25 jours', '≈ 25 days') },
-    { code: 'CGK', city: b('Jakarta', 'Jakarta'), country: b('Indonésie', 'Indonesia'), coords: { lat: -6.21, lng: 106.85 }, product: b('Fibre — 1-1/8"', 'Lint — 1-1/8"'), port: b('Abidjan', 'Abidjan'), transit: b('≈ 42 jours', '≈ 42 days') },
-  ] satisfies ExportMarket[],
-};
 
 /* ───────────────────────── 6. Produits & services ───────────────────────── */
 
